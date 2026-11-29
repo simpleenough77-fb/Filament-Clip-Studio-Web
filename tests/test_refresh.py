@@ -174,6 +174,12 @@ def test_browser_data_adds_new_color_with_the_page_as_the_link():
     assert 'Zorp' in text and 'Silk' in text and 'unexpected address' in text and 'Blue' not in text and 'Inland' in rep.browser_read
 
 
+def test_browser_data_updates_a_renamed_page_link():
+    data, _ = browser_world([{'url': 'https://www.microcenter.com/product/1-renamed', 'filament_type': 'PLA', 'color': 'Black'}])
+    black = next(p for p in data['products'] if p['manufacturer'] == 'Inland')
+    assert black['shop_url'] == 'https://www.microcenter.com/product/1-renamed' and black['source'].endswith('/product/1')
+
+
 def test_browser_data_never_removes_and_reports_missing_when_complete():
     data, rep = browser_world([{'url': 'https://www.microcenter.com/product/9', 'filament_type': 'PLA', 'color': 'Black'}], complete=True)
     assert any(p['id'] == 'inland-1' for p in data['products'])

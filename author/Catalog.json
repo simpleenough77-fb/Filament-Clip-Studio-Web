@@ -7529,7 +7529,7 @@
       "swatch_css": "background-color:#24405F",
       "swatch_method": "Manufacturer color matrix",
       "available_at_refresh": true,
-      "shop_url": "https://cookiecad.com/products/copy-of-petg-dark-magic-petg-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/abs-dark-magic-abs-filament-1-75mm-1kg"
     },
     {
       "id": "cookiecad-64ff6e26d2",
@@ -7691,7 +7691,7 @@
       "swatch_css": "background-image:linear-gradient(90deg, #49C5E4, #F575C7)",
       "swatch_method": "Manufacturer color matrix",
       "available_at_refresh": true,
-      "shop_url": "https://cookiecad.com/products/copy-of-unicorn-\ud83e\udd84-pink-blue-purple-pla-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/abs-unicorn-abs-pink-blue-purple-filament-1-75mm-1kg"
     },
     {
       "id": "cookiecad-c7b42518bc",
@@ -7756,7 +7756,7 @@
       "swatch_css": "background-color:#24405F",
       "swatch_method": "Manufacturer color matrix",
       "available_at_refresh": true,
-      "shop_url": "https://cookiecad.com/products/asa-dark-magic-abs-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/asa-dark-magic-asa-filament-1-75mm-1kg"
     },
     {
       "id": "cookiecad-684b127a02",
@@ -8036,7 +8036,7 @@
       "swatch_css": "background-image:linear-gradient(90deg, #00B0E7, #C661CC)",
       "swatch_method": "Manufacturer color matrix",
       "available_at_refresh": true,
-      "shop_url": "https://cookiecad.com/products/copy-of-petg-unicorn-petg-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/petg-mermaid-petg-filament-1-75mm-1kg"
     },
     {
       "id": "cookiecad-e363a3f272",
@@ -8226,7 +8226,7 @@
       "swatch_css": "background-color:#000000",
       "swatch_method": "Manufacturer color matrix",
       "available_at_refresh": false,
-      "shop_url": "https://cookiecad.com/products/matt-black-pla-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/black-pla-filament-1-75mm-1kg"
     },
     {
       "id": "cookiecad-603d5acac2",
@@ -8857,7 +8857,7 @@
           "Lavender Chip Marble"
         ]
       ],
-      "shop_url": "https://cookiecad.com/products/blue-chip-marble-pla-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/lavender-chip-marble-pla-filament-1-75mm-1kg"
     },
     {
       "id": "cookiecad-7f8a205270",
@@ -8995,7 +8995,7 @@
       "swatch_css": "background-image:linear-gradient(90deg, #00B0E7, #C661CC)",
       "swatch_method": "Manufacturer color matrix",
       "available_at_refresh": true,
-      "shop_url": "https://cookiecad.com/products/mermaid-elixir-puple-blue-green-pla-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/mermaid-elixir-purple-blue-green-pla-filament-1-75mm-1kg"
     },
     {
       "id": "cookiecad-adb28cb7c6",
@@ -9024,7 +9024,7 @@
           "Mermaid Fast Change"
         ]
       ],
-      "shop_url": "https://cookiecad.com/products/copy-of-mermaid-purple-blue-green-pla-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/mermaid-fast-change-purple-blue-green-pla-filament-1-75mm-500g"
     },
     {
       "id": "cookiecad-664cb2d0f2",
@@ -9994,7 +9994,7 @@
       "swatch_css": "background-image:linear-gradient(90deg, #E01691, #31008F)",
       "swatch_method": "Manufacturer color matrix",
       "available_at_refresh": false,
-      "shop_url": "https://cookiecad.com/products/copy-of-sunrise-pink-orange-yellow-pla-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/sunset-dark-blue-purple-magenta-pla-filament-1-75mm-1kg"
     },
     {
       "id": "cookiecad-e975784af8",
@@ -10097,7 +10097,7 @@
       "swatch_css": "background-image:linear-gradient(90deg, #49C5E4, #F575C7)",
       "swatch_method": "Manufacturer color matrix",
       "available_at_refresh": true,
-      "shop_url": "https://cookiecad.com/products/unicorn-\ud83e\udd84-pink-blue-purple-pla-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/unicorn-pink-blue-purple-pla-filament-1-75mm-1kg"
     },
     {
       "id": "cookiecad-43d00ea69b",
@@ -10156,7 +10156,7 @@
           "Unicorn Fast Change"
         ]
       ],
-      "shop_url": "https://cookiecad.com/products/copy-of-mermaid-fast-change-purple-blue-green-pla-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/unicorn-fast-change-purple-blue-green-pla-filament-1-75mm-500g"
     },
     {
       "id": "cookiecad-98ca724ee9",
@@ -10526,7 +10526,7 @@
       "swatch_css": "background-image:linear-gradient(90deg, #FFFFFF, #78757D)",
       "swatch_method": "Manufacturer color matrix",
       "available_at_refresh": true,
-      "shop_url": "https://cookiecad.com/products/copy-of-silk-pink-ombre-pla-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/silk-silver-ombre-pla-filament-1-75mm-1kg"
     },
     {
       "id": "cookiecad-ee6aa36914",
@@ -10870,7 +10870,7 @@
       "swatch_css": "background-color:var(--matrix-clear-base)",
       "swatch_method": "Manufacturer color matrix",
       "available_at_refresh": true,
-      "shop_url": "https://cookiecad.com/products/tpu-funfettitpu-95a-filament-1-75mm-1kg"
+      "shop_url": "https://cookiecad.com/products/tpu-funfetti-tpu-95a-filament-1-75mm-1kg"
     },
     {
       "id": "cookiecad-1fca92091f",

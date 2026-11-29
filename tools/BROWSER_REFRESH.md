@@ -8,6 +8,26 @@ bot check, CAPTCHA or login. If a page will not load in Chrome, skip it and say 
 Claude in Chrome only exists in a session linked to the owner's computer (the Claude desktop app with Chrome running). A scheduled cloud run
 has no Chrome; it then skips this crawl and the report says which vendors were not read.
 
+## Two ways to drive Chrome
+
+1. **Claude in Chrome** (preferred): the extension's own tools, in a session linked to the owner's computer.
+2. **A shell on the owner's Mac** (for example Desktop Commander): `tools/chrome_read_macos.sh URL OUT [WAIT] [JS]` opens the page in the
+   owner's real Chrome, evaluates a JavaScript expression and saves the result. Chrome needs *View > Developer > Allow JavaScript from
+   Apple Events* once. Run listing pages first (a listing yields many products per load), then only the pages that need a closer look, with
+   a pause of several seconds between pages. Remote shells return after a few seconds, so start the crawl with `nohup ... &` and read the
+   output files afterwards.
+
+What the first crawl (2026-11-29) found, so the next one knows what to expect:
+
+- **Micro Center (Inland)**: the search listing (`/search/search_results.aspx?Ntt=inland+1.75mm+filament+cardboard+spool&page=N`, 24 per page,
+  pages 1 to 9) shows titles with the color and SKU; the catalog's 175 SKUs match 162 of them. The rest are plastic-spool rolls, 0.5 kg Fiberon
+  filaments, multi-packs and rolls whose title only says "Spool", which the catalog excludes on purpose.
+- **Cookiecad**: `https://cookiecad.com/shop` lists every product on one page (paging changes nothing). The store renames pages: old
+  `copy-of-...` addresses redirect to whatever product holds the name now, so match by type and color, not by address. A crawl that finds the
+  same type and color at a new address updates `shop_url` (the `source` address is kept as provenance).
+- **Best Buy / Hobby Lobby / Creality**: search and collection pages load lazily or come back empty; read the product pages the catalog
+  already lists instead.
+
 ## What to collect
 
 Open each vendor's filament pages in a **new tab**, read them (page text or the page's own JSON-LD / variant selector), and write one file per

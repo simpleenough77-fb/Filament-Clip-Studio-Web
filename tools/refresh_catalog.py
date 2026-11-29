@@ -510,6 +510,7 @@ def ingest_browser(data, report, today, vendor, payload):
             if u:
                 by_url[u] = p
     types = {norm(p['filament_type']): p['filament_type'] for p in mine}
+    by_key = {(norm(p['filament_type']), norm(p['color_name'])): p for p in mine}
     triples = {(norm(p['filament_type']), norm(p['color_name'])) for p in mine}
     profile = collections.Counter(p['spool_profile'] for p in mine).most_common(1)[0][0]
     weight = collections.Counter(p.get('spool_weight_g') for p in mine).most_common(1)[0][0]
@@ -529,6 +530,8 @@ def ingest_browser(data, report, today, vendor, payload):
         if str(it.get('form', 'spool')).casefold() != 'spool':
             continue   # refills are not what the clips fit
         key = (norm(ftype), norm(color))
+        if key in by_key and str(it.get('form', 'spool')).casefold() == 'spool' and by_key[key].get('shop_url') != url and url not in by_url:
+            by_key[key]['shop_url'] = url   # the store renamed the page: link the address it uses now (source stays as provenance)
         if url in by_url or key in triples:
             continue
         triples.add(key)
