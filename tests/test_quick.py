@@ -84,6 +84,24 @@ def test_csv_import_limits_and_headers():
         raise AssertionError('wrong headers must be rejected')
 
 
+def test_every_entry_links_to_its_own_store():
+    from urllib.parse import urlparse
+    for p in g.CATALOG:
+        assert 'shop_url' in p, p['id']
+        u = p['shop_url']
+        if u is None:
+            continue   # the store no longer lists it; the studio says so instead of linking
+        x = urlparse(u)
+        assert x.scheme == 'https' and x.netloc == urlparse(p['source']).netloc and not re.search(r'[\s"\'<>]', u), (p['id'], u)
+
+
+def test_studio_shows_a_safe_shop_link_under_color():
+    studio = (ROOT / 'studio.html').read_text(encoding='utf-8')
+    assert 'function shopLink(' in studio and 'rel="noopener noreferrer"' in studio and 'target="_blank"' in studio
+    assert "protocol!=='https:'" in studio
+    assert studio.index('${shopLink(p)}') > studio.index('data-field="product"') and studio.index('${shopLink(p)}') < studio.index('<label>Quantity')
+
+
 def test_catalog_csv_feed_matches_catalog():
     rows = list(csv.reader(io.StringIO(build_site.catalog_csv_text())))
     assert rows[0] == build_site.CATALOG_HEADER

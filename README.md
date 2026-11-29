@@ -22,6 +22,10 @@ MGM86's excellent filament clips inspired the design and served as visual/dimens
 
 The browser's OpenSCAD build encountered a hull error when directly compiling the Bambu body. Accordingly, author-generated binary body masters are compiled from the unchanged source using desktop OpenSCAD; the browser imports those masters and applies the variable lettering. Changes to official spool fits require rebuilding the masters, preserving their source hashes, and physical testing.
 
+## Shop links
+
+Every catalog entry has `shop_url`, the exact spool on the manufacturer's store (Best Buy for Insignia, Hobby Lobby, Micro Center for Inland). The studio shows it under Color / name and opens it in a new tab. Where a store sells a spool and a refill, it links the spool. `null` means the store no longer lists the product. `tools/refresh_catalog.py` keeps the links current.
+
 ## Validation and limits
 
 On 2026-09-13, local browser tests generated both clip types, a 100-clip/4-plate shared-color project, and an 11-clip actual-filament project with separate plates. CSV invalid-record reporting and truncation acknowledgment passed. Bambu Studio 02.08.02.61 imported the two-clip project with both assemblies reported manifold. Headless slicing aborted in this environment, so successful slicing and physical printing of the browser exports remain unverified. Read `VALIDATION.md` before relying on the release.
@@ -36,7 +40,8 @@ GitHub Actions (`.github/workflows/pages.yml`) runs the fast checks on every pus
 
 - `python tests/test_quick.py` — catalog integrity, CSV import regressions and the catalog feed (no OpenSCAD needed).
 - `node tests/test_paste.mjs` — conversion of rows pasted from a spreadsheet.
-- `python tests/test_refresh.py` — the catalog refresh tool against canned store pages (new colors added, nothing removed, unsafe or swatch-less colors reported instead).
+- `python tests/test_refresh.py` — the catalog refresh tool against canned store pages (new colors added, nothing removed, unsafe or swatch-less colors reported instead, US-only Sunlu rows, shop links, Chrome-crawl data).
+- `tools/BROWSER_REFRESH.md` — how an agent with Claude in Chrome reads Cookiecad, Creality, Micro Center, Best Buy and Hobby Lobby for `tools/refresh_catalog.py --browser-data`.
 - `node tests/test_feedback.mjs` — the anonymous feedback endpoint (validation, normalization, moderation, XSS and injection payloads, rate limits) and a check that `feedback.js` never writes visitor text as markup.
 - `python tools/build_site.py` — writes `downloads/catalog.csv` (the Google Sheets builder imports it with `=IMPORTDATA`) and `SOURCE_HASHES.json`. The deploy also stamps the build badge with the commit and date. Both files are generated, not committed.
 - `python tests/test_flat_exports.py` exports every vendor's clip (with and without sleeve) through the studio's own WebAssembly OpenSCAD run by Node (no OpenSCAD install needed) and checks the 3MF; run it by hand after geometry changes (a minute or two).

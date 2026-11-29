@@ -68,7 +68,9 @@ def test_second_run_adds_nothing():
 
 def test_existing_entries_are_untouched_and_ids_unique():
     data, _ = run_bambu(bambu_world([('PETG Matte', 'Black', '35101', '2')], [35100, 35101]))
-    assert data['products'][:0] == [] and all(p in data['products'] for p in CATALOG['products'])
+    strip = lambda e: {k: v for k, v in e.items() if k != 'shop_url'}   # the only field the refresh may add to an existing entry
+    now = {e['id']: strip(e) for e in data['products']}
+    assert all(now[e['id']] == strip(e) for e in CATALOG['products'])
     ids = [p['id'] for p in data['products']]
     assert len(ids) == len(set(ids))
 
@@ -94,7 +96,109 @@ def test_swatch_sampling_reproduces_a_known_color():
     assert rc.sample_swatch(png((190, 225, 148))) == '#BEE194'
 
 
-if __name__ == '__main__':
+# ---- Sunlu: US rows only, exact links ---------------------------------------------------------------------------------
+def sunlu_product(colors_us, colors_eu=(), materials=('Easy ABS',)):
+    opts = [{'name': 'Shipment', 'position': 1}, {'name': 'Item', 'position': 2}, {'name': 'Color', 'position': 3}]
+    variants, vid = [], 1000
+    for ship, colors in (('Ship to USA', colors_us), ('Ship to Europe', colors_eu)):
+        for mat in materials:
+            for c in colors:
+                vid += 1
+                sku = 'DLZ-US-SL-EABS-%s-1KG' % c[:2].upper() if ship == 'Ship to USA' else 'DLZ-EU-SL-EABS-%s-1KG' % c[:2].upper()
+                variants.append({'id': vid, 'title': f'{ship} / {mat} / {c}', 'option1': ship, 'option2': mat, 'option3': c, 'sku': sku, 'available': True})
+    return {'handle': 'easy-abs', 'title': 'Easy ABS', 'options': opts, 'variants': variants}
+
+
+def sunlu_run(live, existing_colors=('Black',), state=None):
+    base = [{'id': f'sunlu-eabs-{c[:2].lower()}', 'manufacturer': 'Sunlu', 'filament_type': 'Easy ABS', 'color_name': c, 'spool_profile': 'Sunlu 1kg',
+             'spool_weight_g': 1000, 'source': 'https://store.sunlu.com/products/easy-abs', 'source_date': 'x', 'swatch': '#141414',
+             'source_color_name': c, 'source_variant_id': 1001, 'preview_palette': ['#141414'], 'swatch_method': 'm', 'available_at_refresh': True}
+            for c in existing_colors]
+    # name-matched swatches come from a color of the same name elsewhere in the catalog
+    base += [dict(base[0], id='other-red', manufacturer='Other', color_name='Red', swatch='#CC0000', filament_type='PLA')]
+    data = {'version': '3.7', 'updated': 'x', 'note': 'n', 'products': base}
+    files = {'https://store.sunlu.com/products.json?limit=250&page=1': json.dumps({'products': live})}
+    rep = rc.run(data, state if state is not None else {}, Fake(files), '2026-11-29', ['Sunlu'])
+    return data, rep
+
+
+def test_sunlu_adds_only_us_colors_and_links_the_variant():
+    data, rep = sunlu_run([sunlu_product(['Black', 'Red'], ['Black', 'Red', 'Blue'])])
+    new = [p for p in data['products'] if p['manufacturer'] == 'Sunlu' and p['color_name'] != 'Black']
+    assert [p['color_name'] for p in new] == ['Red'], new          # Blue is Europe-only
+    assert new[0]['shop_url'] == 'https://store.sunlu.com/products/easy-abs?variant=%d' % new[0]['source_variant_id']
+    assert new[0]['id'] == 'sunlu-eabs-re' and new[0]['swatch'] == '#CC0000'
+
+
+def test_variant_growth_counts_us_rows_only():
+    state = {'snapshot_rule': 2}
+    sunlu_run([sunlu_product(['Black'])], state=state)
+    rep = sunlu_run([sunlu_product(['Black'], ['Black', 'Red', 'Blue'])], state=state)[1]
+    assert not [r for r in rep.review if 'new US variants' in r], rep.review
+
+
+def test_multi_material_product_is_listed_not_added():
+    data, rep = sunlu_run([sunlu_product(['Black', 'Red'], materials=('Easy ABS', 'Easy ABS Pastel'))])
+    assert not any(p['color_name'] == 'Red' and p['manufacturer'] == 'Sunlu' for p in data['products'])
+    assert any('several materials' in r and 'Red' in r for r in rep.review), rep.review
+
+
+def test_price_tiers_and_color_packs_are_not_colors():
+    data, rep = sunlu_run([sunlu_product(['Black', 'Red', 'Black 1KG*3 (≈$11/kg)', 'Cyan+Magenta+White'])])
+    assert {p['color_name'] for p in data['products'] if p['manufacturer'] == 'Sunlu'} == {'Black', 'Red'}
+
+
+# ---- Chrome-fed vendors ------------------------------------------------------------------------------------------------
+def browser_world(items, complete=False):
+    base = {'id': 'inland-1', 'manufacturer': 'Inland', 'filament_type': 'PLA', 'color_name': 'Black', 'spool_profile': 'Inland 1kg',
+            'spool_weight_g': 1000, 'source': 'https://www.microcenter.com/product/1', 'source_date': 'x', 'swatch': '#111111',
+            'preview_palette': ['#111111'], 'swatch_method': 'm', 'available_at_refresh': True, 'source_sku': '1'}
+    other = dict(base, id='x-red', manufacturer='Other', color_name='Red', swatch='#CC0000')
+    data = {'version': '3.7', 'updated': 'x', 'note': 'n', 'products': [base, other]}
+    rep = rc.run(data, {}, Fake({}), '2026-11-29', ['Inland'], {'Inland': {'vendor': 'Inland', 'complete': complete, 'items': items}})
+    return data, rep
+
+
+def test_browser_data_adds_new_color_with_the_page_as_the_link():
+    data, rep = browser_world([
+        {'url': 'https://www.microcenter.com/product/1', 'filament_type': 'PLA', 'color': 'Black', 'sku': '1'},
+        {'url': 'https://www.microcenter.com/product/2', 'filament_type': 'PLA', 'color': 'Red', 'sku': '2'},
+        {'url': 'https://www.microcenter.com/product/3', 'filament_type': 'PLA', 'color': 'Zorp', 'sku': '3'},
+        {'url': 'https://www.microcenter.com/product/4', 'filament_type': 'PLA', 'color': 'Blue', 'form': 'refill'},
+        {'url': 'https://www.microcenter.com/product/5', 'filament_type': 'Silk', 'color': 'Gold'},
+        {'url': 'https://evil.example/product/6', 'filament_type': 'PLA', 'color': 'Pink'}])
+    new = [p for p in data['products'] if p['manufacturer'] == 'Inland' and p['color_name'] != 'Black']
+    assert [p['color_name'] for p in new] == ['Red'] and new[0]['shop_url'] == new[0]['source'] == 'https://www.microcenter.com/product/2'
+    assert new[0]['id'] == 'inland-2' and new[0]['swatch'] == '#CC0000'
+    text = '\n'.join(rep.review)
+    assert 'Zorp' in text and 'Silk' in text and 'unexpected address' in text and 'Blue' not in text and 'Inland' in rep.browser_read
+
+
+def test_browser_data_updates_a_renamed_page_link():
+    data, _ = browser_world([{'url': 'https://www.microcenter.com/product/1-renamed', 'filament_type': 'PLA', 'color': 'Black'}])
+    black = next(p for p in data['products'] if p['manufacturer'] == 'Inland')
+    assert black['shop_url'] == 'https://www.microcenter.com/product/1-renamed' and black['source'].endswith('/product/1')
+
+
+def test_browser_data_never_removes_and_reports_missing_when_complete():
+    data, rep = browser_world([{'url': 'https://www.microcenter.com/product/9', 'filament_type': 'PLA', 'color': 'Black'}], complete=True)
+    assert any(p['id'] == 'inland-1' for p in data['products'])
+    assert any('were not on the pages read' in r for r in rep.review)
+
+
+def test_every_entry_gets_an_https_shop_link():
+    data, _ = run_bambu(bambu_world([('PETG Matte', 'Black', '35101', '2')], [35100, 35101]))
+    assert all(p['shop_url'] is None or p['shop_url'].startswith('https://') for p in data['products'])
+
+
+def test_delisted_product_gets_no_link_instead_of_a_dead_one():
+    data, _ = sunlu_run([dict(sunlu_product(['Black']), handle='something-else')])
+    black = next(p for p in data['products'] if p['manufacturer'] == 'Sunlu')
+    assert black['shop_url'] is None
+    data, _ = sunlu_run([sunlu_product(['Black'])])
+    black = next(p for p in data['products'] if p['manufacturer'] == 'Sunlu')
+    assert black['shop_url'].endswith('/easy-abs?variant=1001')
+
     failures = 0
     for name, fn in list(globals().items()):
         if name.startswith('test_') and callable(fn):
