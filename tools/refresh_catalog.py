@@ -5,20 +5,26 @@
   python tools/refresh_catalog.py --apply          # add what it safely can; writes author/Catalog.json and author/Refresh_State.json
   python tools/refresh_catalog.py --report FILE    # also write the report (markdown) to FILE
   python tools/refresh_catalog.py --vendor Amolen  # only these vendors (repeatable)
+  python tools/refresh_catalog.py --browser-data DIR   # also take in what a Claude-in-Chrome crawl saved (tools/BROWSER_REFRESH.md)
 
 It only ever ADDS. Existing entries are never removed, renamed or reordered, because saved batches refer to their ids.
 
-  Added automatically   Bambu Lab (store pages), Amolen, Geeetech, Polymaker, Panchroma (Shopify product feeds):
-                        new colors on products the catalog already lists, and new Bambu filament lines.
-  Reported for review   anything else that changed: new products or new variants at Sunlu, Jayo, Protopasta, and new
+  Added automatically   Bambu Lab (store pages), Amolen, Geeetech, Polymaker, Panchroma, Sunlu (Shopify product feeds):
+                        new colors on products the catalog already lists, and new Bambu filament lines. Only US rows count
+                        (stores list each color once per shipping region). Sunlu products that mix several materials are listed
+                        by color name for a human instead.
+  Reported for review   anything else that changed: new products or new US variants at Jayo, Protopasta, and new
                         product lines at the automatic vendors (naming a new line is a human decision).
-  Not readable by script  Cookiecad and Creality publish no product feed; Micro Center (Inland) blocks automated requests;
-                        Best Buy (Insignia) and Hobby Lobby publish no product feed.
-                        These are updated by hand.
+  Read through Chrome   Cookiecad, Creality, Micro Center (Inland), Best Buy (Insignia) and Hobby Lobby have no usable feed or block
+                        scripts. An agent with Claude in Chrome saves what it reads (tools/BROWSER_REFRESH.md) and --browser-data
+                        ingests it. Without that data they are listed as "not read this run".
+
+Every entry gets shop_url: the exact spool on the store (Shopify ?variant=, Bambu ?id= of "Filament with spool"), or null when the store
+no longer lists the product. The studio shows it under Color / name.
 
 Availability is deliberately not tracked for existing entries: stock flips daily and nothing reads it, so it would only add noise.
 """
-import argparse, collections, io, json, re, sys, time, urllib.error, urllib.request
+import argparse, collections, hashlib, io, json, re, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -28,8 +34,11 @@ CATALOG_FILE = ROOT / 'author' / 'Catalog.json'
 STATE_FILE = ROOT / 'author' / 'Refresh_State.json'
 USER_AGENT = 'FilamentClipStudio-catalog-refresh (+https://filamentclip.com)'
 NOTE_SENTENCE = (" The catalog is refreshed every day from the manufacturers' stores (tools/refresh_catalog.py): new colors are added and nothing "
-                 'is ever removed, so saved batches keep working. Cookiecad, Creality, Inland, Insignia and Hobby Lobby cannot be read automatically and are updated by hand.')
+                 'is ever removed, so saved batches keep working. Cookiecad, Creality, Inland, Insignia and Hobby Lobby have no usable feed and are read through the browser. '
+                 'Each entry has a shop_url: the exact spool on the manufacturer\'s store (or Best Buy, Hobby Lobby or Micro Center), or null if the store no longer lists it.')
 
+OLD_NOTE_SENTENCE = (" The catalog is refreshed every day from the manufacturers' stores (tools/refresh_catalog.py): new colors are added and nothing "
+                     'is ever removed, so saved batches keep working. Cookiecad, Creality, Inland, Insignia and Hobby Lobby cannot be read automatically and are updated by hand.')
 BAMBU = 'Bambu Lab'
 BAMBU_HOST = 'https://us.store.bambulab.com'
 # Handles that can be filament lines; accessories, multi-packs and parts are skipped by name.
@@ -47,6 +56,14 @@ UNREADABLE = {
 
 def keep_amolen(o): return o.get('delivery option', '') == 'U.S. to U.S.'
 def keep_geeetech(o): return o.get('ship from', '') == 'US'
+def _shipment(o):
+    return next((v for k, v in o.items() if k.startswith(('shipm', 'shipping'))), None)
+
+def keep_sunlu(o):
+    # One row per shipping region: only the US rows are the spools the catalog lists. Refill rolls are not the spool.
+    ship = _shipment(o)
+    return (ship is None or 'usa' in ship.casefold().split() or ship.casefold().endswith('usa')) and not any('refill' in v.casefold() for v in o.values())
+
 def keep_polymaker(o):
     return (o.get('diameter', '1.75mm') == '1.75mm' and o.get('net weight', o.get('weight', '1kg')) == '1kg'
             and not any('old packaging' in v.casefold() or v.casefold().startswith('old') for k, v in o.items() if k != 'color'))
@@ -57,12 +74,15 @@ AUTO_SHOPIFY = {
     'Geeetech': dict(host='www.geeetech.com', keep=keep_geeetech, ids='sku', source_name='color'),
     'Polymaker': dict(host='shop.polymaker.com', keep=keep_polymaker, ids='sku', source_name='title'),
     'Panchroma': dict(host='shop.polymaker.com', keep=keep_polymaker, ids='sku', source_name='title'),
+    # Sunlu's option layouts vary a lot. Colors are added automatically only for products with a plain Color option and
+    # one material; anything else is listed by name for a human (single_type, aliases).
+    'Sunlu': dict(host='store.sunlu.com', keep=keep_sunlu, ids='sunlu-sku', source_name='color', single_type=True, aliases=True),
 }
 # Shopify vendors whose option layouts vary too much to add from automatically: new products and new variants are reported.
-WATCH_SHOPIFY = {'Sunlu': 'store.sunlu.com', 'Jayo': 'store.jayo3d.com', 'Protopasta': 'www.protopasta.com'}
+WATCH_SHOPIFY = {'Jayo': 'store.jayo3d.com', 'Protopasta': 'www.protopasta.com'}
 FEED_VENDORS = {'Amolen': ['Amolen'], 'Geeetech': ['Geeetech'], 'Polymaker': ['Polymaker', 'Panchroma'],
                 'Sunlu': ['Sunlu'], 'Jayo': ['Jayo'], 'Protopasta': ['Protopasta Cardboard', 'Protopasta Plastic']}
-FEED_HOSTS = {'Amolen': 'www.amolen.com', 'Geeetech': 'www.geeetech.com', 'Polymaker': 'shop.polymaker.com', **WATCH_SHOPIFY}
+FEED_HOSTS = {'Amolen': 'www.amolen.com', 'Geeetech': 'www.geeetech.com', 'Polymaker': 'shop.polymaker.com', 'Sunlu': 'store.sunlu.com', **WATCH_SHOPIFY}
 
 
 # Listings that mix several filament types; they were checked by hand and every US color is already in the catalog
@@ -127,6 +147,8 @@ def known_colors(entries):
 class Report:
     def __init__(self):
         self.added, self.review, self.errors = [], [], []
+        self.browser_read = set()   # vendors read through the browser this run
+        self.rebase = False   # the variant-count rule changed: store the new counts without reporting growth
 
     def markdown(self, today, applied):
         n = sum(len(a['colors']) for a in self.added)
@@ -135,8 +157,8 @@ class Report:
         out += [f"- **{a['vendor']} {a['type']}** ({len(a['colors'])}): " + ', '.join(a['colors']) + (f"  \n  needs a swatch check: {', '.join(a['placeholders'])}" if a['placeholders'] else '') for a in self.added] or ['- Nothing new.']
         out += ['', '## Needs a human look']
         out += [f'- {r}' for r in self.review] or ['- Nothing.']
-        out += ['', '## Not readable by script (update by hand)']
-        out += [f'- {v}: {why}' for v, why in UNREADABLE.items()]
+        out += ['', '## Needs the Chrome crawl (not read this run; see tools/BROWSER_REFRESH.md)']
+        out += [f'- {v}: {why}' for v, why in UNREADABLE.items() if v not in self.browser_read] or ['- Everything was read this run.']
         if self.errors:
             out += ['', '## Errors (these vendors were skipped this time)'] + [f'- {e}' for e in self.errors]
         return '\n'.join(out) + '\n'
@@ -187,8 +209,12 @@ def parse_bambu_page(html):
         m = re.match(r'^(?P<type>.+?) - (?P<color>.+?)\s*\((?P<code>\d{4,6})\)$', parts[0])
         if not m:
             return None  # not the "Type - Color(code) / form / size" layout of a single filament line
-        c = colors.setdefault(m['code'], dict(name=m['color'].strip(), type=m['type'].strip(), skus=[], available=False, swatch=swatches.get(f"{m['color'].strip()}({m['code']})")))
+        c = colors.setdefault(m['code'], dict(name=m['color'].strip(), type=m['type'].strip(), skus=[], available=False, link=None, swatch=swatches.get(f"{m['color'].strip()}({m['code']})")))
         c['skus'].append(str(v.get('sku', '')))
+        link = str(v.get('offers', {}).get('url') or '')
+        form = ' / '.join(parts[1:]).casefold()
+        if link.startswith('https://') and ('with spool' in form or (not c['link'] and 'refill' not in form)):
+            c['link'] = link
         c['available'] = c['available'] or str(v.get('offers', {}).get('availability', '')).endswith('InStock')
     return dict(name=str(group.get('name', '')).strip(), url=group.get('url') or '', colors=colors) if colors else None
 
@@ -215,6 +241,9 @@ def refresh_bambu(data, fetcher, state, report, today):
                 checked[h] = 'not a single filament line'
                 report.review.append(f'Bambu Lab: `{h}` looks like a filament product but not a single color line; add it by hand if it should be listed.')
             continue
+        for e in existing:   # exact link to the spool (not the refill) of each existing color
+            c = page['colors'].get(e.get('source_color_code'))
+            e.setdefault('shop_url', (c or {}).get('link') or f'{BAMBU_HOST}/products/{h}')
         ftype = existing[0]['filament_type'] if existing else re.sub(r'\s+filament$', '', next(iter(page['colors'].values()))['type'], flags=re.I)
         if len({e['filament_type'] for e in existing}) > 1:
             report.review.append(f'Bambu Lab: `{h}` is listed under several types; skipped.')
@@ -249,6 +278,7 @@ def refresh_bambu(data, fetcher, state, report, today):
             entry = dict(id=ident, manufacturer=BAMBU, filament_type=ftype, color_name=c['name'], spool_profile=profile,
                          source=f'{BAMBU_HOST}/products/{h}', source_date=today, source_color_name=f"{c['name']}({code})",
                          source_color_code=code, source_sku_ids=c['skus'])
+            entry['shop_url'] = c['link'] or f'{BAMBU_HOST}/products/{h}'
             if c['swatch']:
                 entry['swatch_source'] = c['swatch']
             entry.update(available_at_refresh=c['available'], swatch_effects=[], swatch=hexcolor, preview_palette=[hexcolor],
@@ -274,8 +304,40 @@ def shopify_products(fetcher, host):
 def option_map(product, variant):
     return {o['name'].strip().casefold(): (variant.get(f'option{i + 1}') or '').strip() for i, o in enumerate(product['options'])}
 
+def us_variant(product, variant):
+    """Stores list every color once per shipping region; only the US rows are real spools for our visitors."""
+    ship = _shipment(option_map(product, variant))
+    return ship is None or 'usa' in ship.casefold().split() or ship.casefold().strip() in ('us', 'u.s. to u.s.')
+
 def snapshot(products):
-    return {p['handle']: len(p['variants']) for p in products}
+    """handle -> number of US variants (so a new shipping region or a refill roll does not look like new colors)."""
+    return {p['handle']: sum(1 for v in p['variants'] if us_variant(p, v)) for p in products}
+
+SKU_SUNLU = re.compile(r'^DLZ-US-SL-(.+?)(?:-1KG)?$', re.I)
+JUNK_COLOR = re.compile(r'[*$\u2248]|\b\d+\s*(kg|rolls?)\b|\bpack\b|\bbundle\b|\bset\b|[a-z]\+[a-z]', re.I)
+
+def color_forms(color, ftype):
+    """Spellings a store color may have in our catalog: with and without a type prefix and a bracketed alias."""
+    base = re.sub(r'^.*\|\s*', '', color).strip()
+    out = {norm(color), norm(base)}
+    outer = re.sub(r'\s*\([^)]*\)', '', base).strip()
+    inner = re.findall(r'\(([^)]+)\)', base)
+    out.add(norm(outer))
+    out.update(norm(i) for i in inner)
+    t = norm(ftype) + ' '
+    out |= {f[len(t):] for f in list(out) if f.startswith(t)}
+    return {f for f in out if f}
+
+def clean_color(color, ftype):
+    base = re.sub(r'^.*\|\s*', '', color).strip()
+    if norm(base).startswith(norm(ftype) + ' ') and len(base) > len(ftype) + 1:
+        base = base[len(ftype):].strip()
+    return base
+
+
+def shop_variant_url(source, variant_id):
+    """Link to the exact variant on a store page (Shopify-style ?variant=; Bambu uses ?id=)."""
+    return f'{source}?variant={variant_id}' if variant_id else source
 
 
 def refresh_feed(feed, data, fetcher, state, report, today, wanted):
@@ -304,34 +366,52 @@ def refresh_feed(feed, data, fetcher, state, report, today, wanted):
             if h in CHECKED_BY_HAND:
                 continue
             if len(types) != 1 or color_opt is None:
-                report.review.append(f'{vendor}: `{h}` cannot be read automatically ({"several types" if len(types) != 1 else "no Color option"}).')
+                if not cfg.get('single_type'):   # Sunlu: many listings have no plain Color option; they are simply not automatic
+                    report.review.append(f'{vendor}: `{h}` cannot be read automatically ({"several types" if len(types) != 1 else "no Color option"}).')
                 continue
             ftype = next(iter(types))
             known = known_colors(entries)
             known_skus = {e.get('source_sku') for e in products if e['manufacturer'] == vendor} - {None}
             profile = collections.Counter(e['spool_profile'] for e in entries).most_common(1)[0][0]
             weight = entries[0].get('spool_weight_g')
-            added, placeholders, seen = [], [], set()
-            for v in product['variants']:
-                if not cfg['keep'](option_map(product, v)):
-                    continue
-                color = (v.get(f'option{color_opt + 1}') or '').strip()
+            type_opt = next((i for i, n in enumerate(names) if n in ('item', 'material', 'material type')), None)
+            kept = [v for v in product['variants'] if cfg['keep'](option_map(product, v))]
+            kept_types = {(v.get(f'option{type_opt + 1}') or '').strip() for v in kept} if type_opt is not None else set()
+            several = bool(cfg.get('single_type')) and len(kept_types) > 1
+            added, placeholders, seen, to_review = [], [], set(), []
+            for v in kept:
+                raw = (v.get(f'option{color_opt + 1}') or '').strip()
+                if cfg.get('aliases') and JUNK_COLOR.search(raw):
+                    continue   # multi-roll price tiers, not colors
+                color = clean_color(raw, ftype) if cfg.get('aliases') else raw
+                forms = color_forms(color, ftype) if cfg.get('aliases') else {norm(color)}
                 key = norm(color)
-                if not color or key in known or key in seen or (vendor, ftype, key) in triples:
+                if not color or forms & known or key in seen or any((vendor, ftype, f) in triples for f in forms):
                     continue
                 if (v.get('sku') or '').strip() in known_skus:
                     continue  # same product under a new name
                 seen.add(key)
+                if several:
+                    to_review.append(f"{color} ({(v.get(f'option{type_opt + 1}') or '').strip()})")
+                    continue
                 if not safe_name(color):
                     report.review.append(f'{vendor} {ftype}: color name {color!r} has characters the labels cannot print; add it by hand.')
                     continue
                 hexcolor = guess_swatch(products, vendor, color)
                 method = 'Approximate color from the color name (same name elsewhere in the catalog)'
+                if not hexcolor and cfg.get('aliases') and (v.get('featured_image') or {}).get('src'):
+                    try:
+                        hexcolor = sample_swatch(fetcher.bytes(v['featured_image']['src']))
+                        method = 'Approximate color sampled from the store photo of this color; check the swatch'
+                        placeholders.append(color)
+                    except (FetchError, ValueError, OSError):
+                        hexcolor = None
                 if not hexcolor:
                     report.review.append(f'{vendor} {ftype}: new color “{color}” has no known swatch; add it by hand with a color.')
                     continue
                 sku = (v.get('sku') or '').strip()
-                ident = f'{slug(vendor)}-{slug(sku)}' if cfg['ids'] == 'sku' and sku else f'{slug(vendor)}-{h}-{slug(color)}'
+                m = SKU_SUNLU.match(sku) if cfg['ids'] == 'sunlu-sku' else None
+                ident = f'sunlu-{slug(m.group(1))}' if m else f'{slug(vendor)}-{slug(sku)}' if cfg['ids'] == 'sku' and sku else f'{slug(vendor)}-{h}-{slug(color)}'
                 taken, n = {p['id'] for p in products}, 2
                 base = ident
                 while ident in taken:
@@ -340,11 +420,12 @@ def refresh_feed(feed, data, fetcher, state, report, today, wanted):
                 if weight:
                     entry['spool_weight_g'] = weight
                 entry.update(source=entries[0]['source'], source_title=product.get('title', ''), source_date=today,
-                             source_color_name=v.get('title', color) if cfg['source_name'] == 'title' else color)
+                             source_color_name=v.get('title', color) if cfg['source_name'] == 'title' else raw)
                 if sku:
                     entry['source_sku'] = sku
                 if v.get('id'):
                     entry['source_variant_id'] = v['id']
+                    entry['shop_url'] = shop_variant_url(entry['source'], v['id'])
                 entry.update(swatch=hexcolor, preview_palette=[hexcolor], swatch_method=method, available_at_refresh=bool(v.get('available', True)))
                 if not entry['source_title']:
                     del entry['source_title']
@@ -352,6 +433,33 @@ def refresh_feed(feed, data, fetcher, state, report, today, wanted):
                 added.append(color)
             if added:
                 report.added.append(dict(vendor=vendor, type=ftype, colors=added, placeholders=placeholders))
+            if to_review:
+                report.review.append(f"{vendor}: “{product.get('title', h)}” (`{h}`) lists several materials, so these US colors were not added automatically: " + ', '.join(to_review) + '.')
+
+    # Exact link to each tracked spool: the variant the entry was built from if the store still has it, else the
+    # variant with the same color, else the product page.
+    for vendor, handles in tracked.items():
+        cfg = AUTO_SHOPIFY.get(vendor)
+        for h, entries in handles.items():
+            product = by_handle.get(h)
+            if not product:
+                if live:   # the store no longer lists this product: no link rather than a dead one
+                    for e in entries:
+                        e['shop_url'] = None
+                continue
+            ids = {v['id'] for v in product['variants']}
+            names = [o['name'].strip().casefold() for o in product['options']]
+            color_opt = next((i for i, n in enumerate(names) if n in ('color', 'colour')), None)
+            for e in entries:
+                vid = e.get('source_variant_id')
+                if vid not in ids:
+                    vid = None
+                    if cfg and color_opt is not None:
+                        for v in product['variants']:
+                            if cfg['keep'](option_map(product, v)) and norm(v.get(f'option{color_opt + 1}') or '') == norm(e.get('source_color_name') or e['color_name']):
+                                vid = v['id']
+                                break
+                e['shop_url'] = shop_variant_url(e['source'], vid)
 
     # New products and new variants, for every vendor on this feed (the state remembers what was already seen).
     now = snapshot(live)
@@ -360,13 +468,120 @@ def refresh_feed(feed, data, fetcher, state, report, today, wanted):
         listed = {h for hs in tracked.values() for h in hs}
         for h in sorted(set(now) - set(before)):
             report.review.append(f"{feed} store: new product “{by_handle[h].get('title', h)}” (`{h}`); add it to the catalog by hand if it is a filament we support.")
-        for h in sorted(listed & set(now) & set(before)):
-            if now[h] > before[h]:
-                vendor = next(v for v, hs in tracked.items() if h in hs)
-                if vendor in AUTO_SHOPIFY and vendor in wanted:
-                    continue  # already looked at above
-                report.review.append(f"{vendor}: “{by_handle[h].get('title', h)}” (`{h}`) has new variants ({before[h]} → {now[h]}); check for new colors.")
+        if not report.rebase:
+            for h in sorted(listed & set(now) & set(before)):
+                if now[h] > before[h]:
+                    vendor = next(v for v, hs in tracked.items() if h in hs)
+                    if vendor in AUTO_SHOPIFY and vendor in wanted:
+                        continue  # already looked at above
+                    report.review.append(f"{vendor}: “{by_handle[h].get('title', h)}” (`{h}`) has new US variants ({before[h]} → {now[h]}); check for new colors.")
     state[feed] = now
+
+
+# ---- vendors read through the browser ---------------------------------------------------------------------------------
+# Cookiecad, Creality, Micro Center (Inland), Best Buy (Insignia) and Hobby Lobby have no usable feed or block scripts. An agent
+# with Claude in Chrome opens their pages and saves what it reads as one JSON file per vendor (see tools/BROWSER_REFRESH.md);
+# `--browser-data DIR` feeds those files through the same rules as the feeds: new colors on known lines are added, everything
+# else is reported, nothing is removed.
+BROWSER_VENDORS = {'Cookiecad': 'cookiecad.com', 'Creality': 'store.creality.com', 'Inland': 'www.microcenter.com',
+                   'Insignia': 'www.bestbuy.com', 'Hobby Lobby': 'www.hobbylobby.com'}
+
+def browser_id(vendor, item):
+    sku = str(item.get('sku') or '').strip()
+    if vendor == 'Cookiecad':
+        return 'cookiecad-' + hashlib.sha1(item['url'].encode()).hexdigest()[:10]
+    if sku and vendor in ('Creality', 'Inland'):
+        return f'{slug(vendor)}-{slug(sku)}'
+    return f"{slug(vendor)}-{slug(item['filament_type'])}-{slug(item['color'])}"
+
+
+def ingest_browser(data, report, today, vendor, payload):
+    """payload: {"vendor", "complete": bool, "items": [{"url", "filament_type", "color", "sku"?, "swatch"?, "available"?, "form"?}]}"""
+    products = data['products']
+    mine = [p for p in products if p['manufacturer'] == vendor]
+    host = BROWSER_VENDORS[vendor]
+    items = payload.get('items') if isinstance(payload, dict) else None
+    if not isinstance(items, list) or not mine:
+        report.errors.append(f'{vendor}: browser data is not in the expected format (or the vendor has no catalog entries)')
+        return
+    seen_urls, by_url = set(), {}
+    for p in mine:
+        for u in (p.get('source'), p.get('shop_url')):
+            if u:
+                by_url[u] = p
+    types = {norm(p['filament_type']): p['filament_type'] for p in mine}
+    triples = {(norm(p['filament_type']), norm(p['color_name'])) for p in mine}
+    profile = collections.Counter(p['spool_profile'] for p in mine).most_common(1)[0][0]
+    weight = collections.Counter(p.get('spool_weight_g') for p in mine).most_common(1)[0][0]
+    added = collections.defaultdict(list)
+    placeholders = []
+    for it in items:
+        try:
+            url, ftype, color = str(it['url']).strip(), str(it['filament_type']).strip(), str(it['color']).strip()
+        except (KeyError, TypeError):
+            report.review.append(f'{vendor}: a browser item had no url, filament_type or color and was ignored.')
+            continue
+        u = urlparse(url)
+        if u.scheme != 'https' or u.netloc != host:
+            report.review.append(f'{vendor}: ignored item with an unexpected address: {url[:120]}')
+            continue
+        seen_urls.add(url)
+        if str(it.get('form', 'spool')).casefold() != 'spool':
+            continue   # refills are not what the clips fit
+        key = (norm(ftype), norm(color))
+        if url in by_url or key in triples:
+            continue
+        triples.add(key)
+        if norm(ftype) not in types:
+            report.review.append(f'{vendor}: new filament line “{ftype}” (first color “{color}”, {url}); add it to the catalog by hand.')
+            continue
+        if not safe_name(color):
+            report.review.append(f'{vendor} {ftype}: color name {color!r} has characters the labels cannot print; add it by hand.')
+            continue
+        ftype = types[norm(ftype)]
+        hexcolor, method = None, ''
+        if re.fullmatch(r'#[0-9A-Fa-f]{6}', str(it.get('swatch') or '')):
+            hexcolor, method = it['swatch'].upper(), 'Approximate color read from the store page'
+            placeholders.append(color)
+        else:
+            hexcolor, method = guess_swatch(products, vendor, color), 'Approximate color from the color name (same name elsewhere in the catalog)'
+        if not hexcolor:
+            report.review.append(f'{vendor} {ftype}: new color “{color}” has no known swatch; add it by hand with a color.')
+            continue
+        entry = dict(id=browser_id(vendor, dict(it, url=url, filament_type=ftype, color=color)), manufacturer=vendor, filament_type=ftype,
+                     color_name=color, spool_profile=profile)
+        if weight:
+            entry['spool_weight_g'] = weight
+        entry.update(source=url, shop_url=url, source_date=today, source_color_name=color)
+        if it.get('sku'):
+            entry['source_sku'] = str(it['sku'])
+        if it.get('title'):
+            entry['source_title'] = str(it['title'])
+        entry.update(swatch=hexcolor, preview_palette=[hexcolor], swatch_method=method, available_at_refresh=bool(it.get('available', True)))
+        taken, n, base = {p['id'] for p in products}, 2, entry['id']
+        while entry['id'] in taken:
+            entry['id'], n = f'{base}-{n}', n + 1
+        products.append(entry)
+        added[ftype].append(color)
+    for ftype, colors in added.items():
+        report.added.append(dict(vendor=vendor, type=ftype, colors=colors, placeholders=[c for c in colors if c in placeholders]))
+    if payload.get('complete'):
+        gone = [p for p in mine if p['source'] not in seen_urls and p.get('shop_url') not in seen_urls]
+        if gone:
+            report.review.append(f"{vendor}: {len(gone)} catalog entries were not on the pages read this time (nothing was removed): " + ', '.join(f"{p['filament_type']} {p['color_name']}" for p in gone[:12]) + (' …' if len(gone) > 12 else ''))
+    report.browser_read.add(vendor)
+
+
+def load_browser_data(folder):
+    out = {}
+    for f in sorted(Path(folder).glob('*.json')):
+        try:
+            d = json.loads(f.read_text(encoding='utf-8'))
+        except ValueError:
+            continue
+        if isinstance(d, dict) and d.get('vendor') in BROWSER_VENDORS:
+            out[d['vendor']] = d
+    return out
 
 
 # ---- apply ---------------------------------------------------------------------------------------------------------
@@ -380,9 +595,11 @@ def insert_entries(data, before_count):
     data['products'] = products
 
 
-def run(data, state, fetcher, today, vendors=None):
+def run(data, state, fetcher, today, vendors=None, browser=None):
     """Compute the refresh in memory. Returns the Report; `data` and `state` are updated in place."""
     report = Report()
+    report.rebase = state.get('snapshot_rule') != 2
+    state['snapshot_rule'] = 2
     count = len(data['products'])
     wanted = set(vendors) if vendors else set(AUTO_SHOPIFY) | {BAMBU} | set(WATCH_SHOPIFY)
     feeds_state = state.setdefault('feeds', {})
@@ -399,6 +616,12 @@ def run(data, state, fetcher, today, vendors=None):
         except (FetchError, ValueError, KeyError, TypeError) as e:
             failed += 1
             report.errors.append(f'{name}: {type(e).__name__}: {e}')
+    for vendor, payload in sorted((browser or {}).items()):
+        if not vendors or vendor in vendors:
+            ingest_browser(data, report, today, vendor, payload)
+    for e in data['products']:   # entries from vendors without a variant feed: the page of the color is the exact link
+        if 'shop_url' not in e:
+            e['shop_url'] = shop_variant_url(e['source'], e.get('source_variant_id') if e['manufacturer'] == 'Creality' else None)
     insert_entries(data, count)
     report.failed_all = bool(steps) and failed == len(steps)
     added = len(data['products']) - count
@@ -407,7 +630,7 @@ def run(data, state, fetcher, today, vendors=None):
         data['version'] = f'{major}.{int(minor) + 1}'
         data['updated'] = today
         if NOTE_SENTENCE.strip() not in data.get('note', ''):
-            data['note'] = data.get('note', '').rstrip() + NOTE_SENTENCE
+            data['note'] = data.get('note', '').replace(OLD_NOTE_SENTENCE, '').rstrip() + NOTE_SENTENCE
     state['updated'] = today
     return report
 
@@ -416,12 +639,14 @@ def main(argv=None, fetcher=None, today=None, catalog_file=CATALOG_FILE, state_f
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--apply', action='store_true', help='write the catalog and the state file')
     ap.add_argument('--report', help='also write the markdown report here')
+    ap.add_argument('--browser-data', help='folder of JSON files written by a Chrome crawl (one per vendor; see tools/BROWSER_REFRESH.md)')
     ap.add_argument('--vendor', action='append', help='only this vendor or feed (repeatable)')
     args = ap.parse_args(argv)
     today = today or datetime.now(timezone.utc).strftime('%Y-%m-%d')
     data = json.loads(Path(catalog_file).read_text(encoding='utf-8'))
     state = json.loads(Path(state_file).read_text(encoding='utf-8')) if Path(state_file).is_file() else {}
-    report = run(data, state, fetcher or Fetcher(), today, args.vendor)
+    browser = load_browser_data(args.browser_data) if args.browser_data else None
+    report = run(data, state, fetcher or Fetcher(), today, args.vendor, browser)
     text = report.markdown(today, args.apply)
     print(text)
     if args.report:
