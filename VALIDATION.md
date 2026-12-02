@@ -66,3 +66,11 @@ Findings that shaped the writers:
 - Bambu Studio rejects `gcode_flavor=marlin2`; `marlin` is accepted by all.
 - PrusaSlicer 2.9 has one bed, so a batch with several plates is written as one project per plate. Supported clips need about 6 mm between them or its conflict check aborts.
 - PrusaSlicer's and Creality Print's command lines crash on toolpath conflicts and some inputs; treat their crashes as tool bugs, not file errors, unless the same file also fails in the app.
+
+## Clip bodies from the parametric template (2026-12-02)
+
+- All 15 vendor body pairs were regenerated from `tools/clip_template/clip_template.scad` (presets in `clip_template.json`) and rebuilt with `tools/prepare_bodies.py`; hashes in `author/Bodies_Provenance.json`. Every body is a single watertight solid.
+- The owner print-tested the generated set on each vendor's spool (all fit; Sunlu/Jayo were tightened once and then confirmed). Hobby Lobby and MarsWork were already on template bodies.
+- `author/print_geometry.py` profiles were re-measured from the meshes (3.0 mm faceplate, bore axis 5.0 mm, sleeve top 12.5 mm). Legs are only as tall as needed, so for Amolen, Protopasta, Geeetech and Creality the sleeve body is taller than the clip-only body; the profile depth is the sleeve height and the tests accept a shorter clip-only body.
+- Sleeve support rules (`author/tested_sleeves.py`) are unchanged for the sleeve bar enforcer and bore blocker, and now also paint the clip's front and back end faces as blockers. Checked on Bambu Lab, Amolen, Protopasta Plastic, Geeetech and Creality sleeve bodies: the full sleeve-bar underside is enforced and 100% of both end faces are blocked.
+- `tests/test_quick.py` (28), `tests/test_refresh.py`, the Node tests and `tests/test_flat_exports.py` (every vendor, sleeve and no sleeve, every slicer format) pass.

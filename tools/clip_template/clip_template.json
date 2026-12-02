@@ -1,0 +1,140 @@
+{
+  "fileFormatVersion": "1",
+  "parameterSets": {
+    "Bambu Lab": {
+      "spool_w": "68",
+      "flange_t": "3.5",
+      "fit_clear": "0.25",
+      "inside_attach": "latch",
+      "outside_legs": "false",
+      "ledge_depth": "8.1",
+      "latch_depth": "0.8",
+      "latch_ramp": "7",
+      "latch_tip": "0.4"
+    },
+    "Polymaker family (Polymaker, Panchroma, Inland, Insignia)": {
+      "spool_w": "67",
+      "flange_t": "2.8",
+      "fit_clear": "0.2",
+      "inside_attach": "button",
+      "outside_legs": "false",
+      "hole_depth": "10.2",
+      "button_count": "2",
+      "button_pitch": "40",
+      "button_len": "5",
+      "button_wid": "5",
+      "button_h": "2.5"
+    },
+    "Protopasta (cardboard)": {
+      "spool_w": "70",
+      "flange_t": "3.3",
+      "fit_clear": "0.2",
+      "inside_attach": "spike",
+      "outside_legs": "true",
+      "outside_attach": "none",
+      "contra_reach": "8",
+      "spike_depth": "6",
+      "spike_count": "4",
+      "spike_h": "1.2"
+    },
+    "Creality": {
+      "spool_w": "68",
+      "flange_t": "3.6",
+      "fit_clear": "0.2",
+      "inside_attach": "none",
+      "outside_legs": "true",
+      "outside_attach": "latch",
+      "ledge_depth": "2.75",
+      "latch_depth": "0.8",
+      "latch_ramp": "7",
+      "latch_tip": "0.4"
+    },
+    "Cookiecad": {
+      "spool_w": "62.5",
+      "flange_t": "5.0",
+      "fit_clear": "0.25",
+      "inside_attach": "latch",
+      "outside_legs": "false",
+      "ledge_depth": "13.9",
+      "latch_depth": "1.9",
+      "latch_ramp": "8",
+      "latch_tip": "0.5"
+    },
+    "Jayo / Sunlu": {
+      "spool_w": "68",
+      "flange_t": "3.5",
+      "fit_clear": "0.15",
+      "inside_attach": "latch",
+      "outside_legs": "false",
+      "ledge_depth": "6.9",
+      "latch_depth": "0.9",
+      "latch_ramp": "8",
+      "latch_tip": "0.4"
+    },
+    "Amolen": {
+      "spool_w": "61.1",
+      "flange_t": "2.35",
+      "fit_clear": "0.2",
+      "inside_attach": "button",
+      "outside_legs": "false",
+      "hole_depth": "5.5",
+      "button_count": "2",
+      "button_pitch": "27.4",
+      "button_len": "5.4",
+      "button_wid": "3.4",
+      "button_clear": "0.2",
+      "button_h": "2.3"
+    },
+    "Hobby Lobby": {
+      "spool_w": "66",
+      "flange_t": "3.0",
+      "fit_clear": "0.2",
+      "inside_attach": "none",
+      "outside_legs": "true",
+      "outside_attach": "latch",
+      "ledge_depth": "7.5",
+      "latch_depth": "0.5",
+      "latch_ramp": "4",
+      "latch_tip": "0.4"
+    },
+    "Protopasta Plastic": {
+      "spool_w": "65.1",
+      "flange_t": "1.3",
+      "fit_clear": "0.2",
+      "groove_floor": "3",
+      "min_length": "37",
+      "inside_attach": "channel",
+      "outside_legs": "false",
+      "bead_h": "3",
+      "bead_t": "2",
+      "channel_reach": "15",
+      "relief_w": "3.2",
+      "relief_top": "2"
+    },
+    "Geeetech": {
+      "spool_w": "54",
+      "flange_t": "1.8",
+      "fit_clear": "0.2",
+      "inside_attach": "button",
+      "outside_legs": "false",
+      "hole_depth": "6.74",
+      "button_count": "2",
+      "button_pitch": "46",
+      "button_len": "10.4",
+      "button_wid": "4.4",
+      "button_clear": "0.2",
+      "button_h": "2.0"
+    },
+    "MarsWork": {
+      "spool_w": "68",
+      "flange_t": "3.5",
+      "fit_clear": "0.25",
+      "inside_attach": "latch",
+      "outside_legs": "false",
+      "ledge_depth": "8.1",
+      "latch_depth": "0.8",
+      "latch_ramp": "7",
+      "latch_tip": "0.4"
+    }
+  }
+}

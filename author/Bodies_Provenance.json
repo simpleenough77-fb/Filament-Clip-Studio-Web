@@ -1,198 +1,198 @@
 {
   "bambu.stl": {
     "source": "Bambu Lab clip only.stl",
-    "source_sha256": "b3d4f04a1e113cfc7e993664b3a36b39699ad7191b4a6fa72eb8ae7e045bad29",
-    "sha256": "53f26c8ef581042971eac89ddb7de2d8a28578cfcb002f900320debaa129af2c",
-    "triangles": 22794,
+    "source_sha256": "d26ffb5f4722bc530ba34d4baeea274e18c38b063aaf0aed4df1b90a28032fe6",
+    "sha256": "2439948e480a897ececc72ad64c67a6c23df52f5034d6949dcbd3323fee8df22",
+    "triangles": 8076,
     "label_text_shells_dropped": 0
   },
   "bambu_sleeve.stl": {
     "source": "Bambu Lab with sleeve.stl",
-    "source_sha256": "82290c8a35e32e9bed2951a375cc221f4bfbbf878d150f64883fe352aa49478e",
-    "sha256": "ba24bf34dad817f30261d7a0e5a98f03b0fe1882f67e0b971a9628793ea7ed94",
-    "triangles": 23342,
+    "source_sha256": "8c9e65e486473fb6ad6ac5e6ad157a4a1ad143ac89c32861607e575876dae92b",
+    "sha256": "57116634cf32b16ccaad906f98ff9d8e912e2f06b138a538af1ddda1275a9864",
+    "triangles": 8096,
     "label_text_shells_dropped": 0
   },
   "cookiecad.stl": {
     "source": "Cookiecad clip only.stl",
-    "source_sha256": "d8ebdc5d4eeb46d88de0bbc4049b94055f81cf0c5777b7e100a674fb13ce8c16",
-    "sha256": "cf905faa50b099cfe14439e3d2f87319058bff5552a1e0282d9d929247239617",
-    "triangles": 22720,
+    "source_sha256": "7fd7867c14fc3ebbecda372b29a9c2a23c21f94432c8159b2d6a8316b3845781",
+    "sha256": "e51236d0613d288eb3d48decb2def9e8ea519af4af8e6f3d81b4402c5da90a88",
+    "triangles": 8204,
     "label_text_shells_dropped": 0
   },
   "cookiecad_sleeve.stl": {
     "source": "Cookiecad with sleeve.stl",
-    "source_sha256": "9e0f01c188c18c595c5e13b8e6c411fe9e3a5abff72dbd5170289c3137bc0ff2",
-    "sha256": "6ea605b0440e07d3ec904fc3caf0488787c2c06145178e168860375b4ef38a9b",
-    "triangles": 23300,
+    "source_sha256": "63fb36244274624ec5f2b9d1147e86af9f63ed4bacbcf0259686b10f223531df",
+    "sha256": "eaba3f8c271da331ea0f884f7ead6f1a90a63d47f1ac90f80acbf05aedcdd4c8",
+    "triangles": 8224,
     "label_text_shells_dropped": 0
   },
   "amolen.stl": {
     "source": "Amolen clip only.stl",
-    "source_sha256": "5db8260937a563ea85e51ce781068b11c086de3e111000eb5470530ed274ab48",
-    "sha256": "44a6b6943dd08eace847129399f53722ce353c6ce23a67ed8d08c3be35baff5a",
-    "triangles": 3212,
-    "label_text_shells_dropped": 25
+    "source_sha256": "ff6b1ceee1c5e9c21c659e7607d308a4342ec5aa7804b48548cc1372eb8dbde0",
+    "sha256": "f4c0eef523a775ea510751997fe9f099d74035e916ffee323cd06b9270e3404e",
+    "triangles": 8508,
+    "label_text_shells_dropped": 0
   },
   "amolen_sleeve.stl": {
     "source": "Amolen with sleeve.stl",
-    "source_sha256": "8710448da38fe801e2e6abe27fc2b88d72a28fea96d09f66730e5234387ede90",
-    "sha256": "ca14ff28b24974d4a1a403d1efd9ffb3e1e6f930fa52b90e1a8bd3f646d66d32",
-    "triangles": 3216,
-    "label_text_shells_dropped": 25
+    "source_sha256": "9563212d2cb34e08b64e45c2328d52605bba09b3be368b3c4b3a4d0de53e9226",
+    "sha256": "77874bd775383e529ae832154051c089a6bc8e824b61dc270f7ce0a89d244aa4",
+    "triangles": 8560,
+    "label_text_shells_dropped": 0
   },
   "sunlu.stl": {
     "source": "Sunlu clip only.stl",
-    "source_sha256": "076b478c9b5a4608f502908c58a97acc372d8d5569f4ed169d074cc25029c22e",
-    "sha256": "db54ee19b9aa1333b7291f54501f8caf6167f72835e8de7714aa894aec4d0f8f",
-    "triangles": 25114,
+    "source_sha256": "58aa0561004101eb2877f039d1ce3db6651fe04f48b8f8026906c0e04bb43e03",
+    "sha256": "d9b09456734a3ad5826647c42202d76e673ddc946d332e38f26c7bd2a28cc4bd",
+    "triangles": 8076,
     "label_text_shells_dropped": 0
   },
   "sunlu_sleeve.stl": {
     "source": "Sunlu with sleeve.stl",
-    "source_sha256": "912316180f0aef117bd705ef2960307db49eb7d25b0048cb1be0f7a527d95c01",
-    "sha256": "00485d6dbf8ddcf614b65cdbc84ad22a38d4418ae0368c9520070c45cd01f128",
-    "triangles": 26122,
+    "source_sha256": "1479d162a43fbdbfcc657803ee3f1c33c0283a7d158b850ed35b14b2eee5af6a",
+    "sha256": "ee569a9df181875f3f74a7c0aaa238ba49e218595b06aa3687662f7837bff53d",
+    "triangles": 8096,
     "label_text_shells_dropped": 0
   },
   "jayo.stl": {
     "source": "Jayo clip only.stl",
-    "source_sha256": "03085140148b656f3a25a7ebd49f2ecd380cb0384dcd6e8c250c8f1cad3ba937",
-    "sha256": "df7b9f9b2d8e1d16d91f794cdaaf01f662db53ba0095d0471655cb5ad6bd70a7",
-    "triangles": 25078,
+    "source_sha256": "9b59dd17acbf7be3bd47459804988278d37bb6cbd18216918444b5fa62280eea",
+    "sha256": "974bdcc10e2ef2e11a3ba03fdfd728e3ae6a82da5589d7bd357bf1f1dd986319",
+    "triangles": 8076,
     "label_text_shells_dropped": 0
   },
   "jayo_sleeve.stl": {
-    "source": "Jayo with Sleeve.stl",
-    "source_sha256": "730a61bc1c7e5cabf62b21324441e29bf16ab8fd790758a4ad4ad2a4303a8d6e",
-    "sha256": "2c0da3d564c807cb5aa6354172f2aa04e72344bfdcbb9d2375f8e512660e3c08",
-    "triangles": 26068,
+    "source": "Jayo with sleeve.stl",
+    "source_sha256": "f8633b5cbbc45d26a7f12cb572e2949361ac611b8422331e8ebdbbd57861a93b",
+    "sha256": "ee569a9df181875f3f74a7c0aaa238ba49e218595b06aa3687662f7837bff53d",
+    "triangles": 8096,
     "label_text_shells_dropped": 0
   },
   "polymaker.stl": {
     "source": "Polymaker clip only.stl",
-    "source_sha256": "6ed0fa9c035c62f5c7a21d0c746997e9785552b2daf502155e61466322b8d2a6",
-    "sha256": "bdaa7685f24a780b5158ce48c469264b2040af97d15cab637e6cf7b9c2678388",
-    "triangles": 19412,
+    "source_sha256": "0fc052628904877a1a7c339f26dbf844e6d656a029ff5c8eccee57081224ed21",
+    "sha256": "51382b3368b1634a33d7ccdc624724ae65590c85a951cbaff5d45f82ad53c655",
+    "triangles": 8708,
     "label_text_shells_dropped": 0
   },
   "polymaker_sleeve.stl": {
     "source": "Polymaker with sleeve.stl",
-    "source_sha256": "518889cf875ffbbe3f01122a54ff13585879a94aee67d7302b64b2507f34bab3",
-    "sha256": "d06e2a211aa08dcb3c4727329eb80e1f6b9b415e7847818124cfaa95e7868689",
-    "triangles": 17362,
+    "source_sha256": "447d135c95edac26ce68bbaf26eb83afd71161881d7e36cf9e031f2854294c17",
+    "sha256": "97a81836ccbbbecf020e037c76c19245ec7f06f736c40e79cad1625ffb07e326",
+    "triangles": 8728,
     "label_text_shells_dropped": 0
   },
   "panchroma.stl": {
     "source": "Panchroma clip only.stl",
-    "source_sha256": "c1fe90e4d8eb8da3cb40ea404452dd1fc95b4c58da7b4563b0f35f7e85a31b67",
-    "sha256": "9f4f8ea885c3b24c27b677ab075fbd53edcf7d878df0467abee6a5f8155dcf7c",
-    "triangles": 19410,
+    "source_sha256": "5360741e21a17434db1cdc6e78711b07e84d8acab7f04c9ceb4678fb7fb06ab9",
+    "sha256": "99e376645f8d178cf7f0201372d8ca821bd96a8745955fc1b8dbdf12a3c69456",
+    "triangles": 8708,
     "label_text_shells_dropped": 0
   },
   "panchroma_sleeve.stl": {
     "source": "Panchroma with sleeve.stl",
-    "source_sha256": "db467ff72c9baf4d651ba96a3f972f7bd8f43e05bc8a6f0aaa04ce97c2b781f3",
-    "sha256": "bce388f541fe987ee428930a68925b9c31e84ec476e4b5532ae5dd4860539803",
-    "triangles": 17362,
+    "source_sha256": "bced2c7a283ef3b5f9e9745a6de33fda773e9d36979d3e251c6ccd8ea95c5290",
+    "sha256": "442ee7667ffb5f651d4021a67144884d4da89b953fb2e143d18e04713dc95642",
+    "triangles": 8728,
     "label_text_shells_dropped": 0
   },
   "inland.stl": {
     "source": "Inland clip only.stl",
-    "source_sha256": "90d414cc51a2e278f2f5a30a8ebff1e0fc8c108597c15fcf4f6b3ccb01824c6b",
-    "sha256": "bbe73f0bf1d54b39a87ff251c9830e80bff8e4f5e0833244101c454179b3f679",
-    "triangles": 19394,
+    "source_sha256": "b775852ba881ab6cc6ac3d6931a7ed5a72c739051b316040b77e601cb56def6a",
+    "sha256": "4f499ba49d97eee26e89c08154651ba6d5eda55059ac867d05505b09981f2d1a",
+    "triangles": 8708,
     "label_text_shells_dropped": 0
   },
   "inland_sleeve.stl": {
     "source": "Inland with sleeve.stl",
-    "source_sha256": "d6e191fc6ff132cd00c3bd5085a1458b2dea4105d80490d3e28952c9b0597a68",
-    "sha256": "1e9cd1480ee8e80fb35976dd7f48248cf133595f4ff41bbb0b819d1c00162ac0",
-    "triangles": 17346,
+    "source_sha256": "f5a8fc1cc8eb5a12a262fcd7f3030068dbf014d74109958fdbe4a8bd99e4c3a7",
+    "sha256": "c4d9747966706f698d513146a4015e1f007f33052bb37a96a7f6928aaa54e829",
+    "triangles": 8728,
     "label_text_shells_dropped": 0
   },
   "protopasta.stl": {
     "source": "Protopasta clip only.stl",
-    "source_sha256": "529832e781b37260c552f944a9411979a93f5ebe5b193423406dfac785a515f9",
-    "sha256": "54cc555b3588ef8c85bd2ac2690a49433e5fa2ec3e2670c55b114c2abd38c70b",
-    "triangles": 7448,
+    "source_sha256": "8d4ee3b51c88f0e75ba7d53807ad18e1a2f58384a5791af1ca4cf2efec1f8c57",
+    "sha256": "c317ff0840db1c5cc41fe995f512803898486465bda36d7f1b286f4ce60b57d4",
+    "triangles": 7752,
     "label_text_shells_dropped": 0
   },
   "protopasta_sleeve.stl": {
     "source": "Protopasta with sleeve.stl",
-    "source_sha256": "6827dff10a116d3f37dc930b79d06d076e2d1419e90467130418e0e4ad86ba52",
-    "sha256": "07c4f0c2877bfb1454ba556cc7d4388f3666f0dec025403cd6ae8591af7eea4c",
-    "triangles": 7468,
+    "source_sha256": "020b3f7361b49d099b8e54478ed56d9d84ae34544a8a84a7e19902a0757ea459",
+    "sha256": "3a83bb97602990bf9ec142fdefc97e58e78b9ee4cae3d9745706e5348a7f206d",
+    "triangles": 7804,
     "label_text_shells_dropped": 0
   },
   "geeetech.stl": {
     "source": "Geeetech clip only.stl",
-    "source_sha256": "ad75540bfedf0d70c4c6b9e3d6c52aebd96caa2eed16f38d40c9cebf802f49fb",
-    "sha256": "fe14c52b934d4e0fc4b73061bde092a096d015ea5410bae37a98a068d3f8f119",
-    "triangles": 15790,
+    "source_sha256": "06a7afb21a1e14612e504c0be87a9afafb577e148df035d857119a238d60eb8a",
+    "sha256": "0279206473d57d790cc401850a388dbe9c8de2860c8f967873ba39fc70611ef2",
+    "triangles": 8844,
     "label_text_shells_dropped": 0
   },
   "geeetech_sleeve.stl": {
     "source": "Geeetech with sleeve.stl",
-    "source_sha256": "30ce07d9e7c81a1dd42ec7d90fa273373b7a700ce0b6bbc035a965e136527729",
-    "sha256": "bf40d5695105ffa019cf391aa4d92a98e362bd42d1be7e09af6d07d98f745f62",
-    "triangles": 14626,
+    "source_sha256": "a91fcf9a19be8bb1ad2d9082a244dbfe766b5dffa96c3d31364c4b40eda40ac8",
+    "sha256": "3845dbfdf945e48ae9829bd2b3b018fb9074e214179fb5240b8f256a97c3b796",
+    "triangles": 8880,
     "label_text_shells_dropped": 0
   },
   "creality.stl": {
     "source": "Creality clip only.stl",
-    "source_sha256": "9fdcd571675d1d8db8c63d4fd4f11bc61596ee74bceb19def0854aaddedcc84b",
-    "sha256": "d742edd1d9ae2531cc61602433022b57a891aa037d9424f51eaafac214c081df",
-    "triangles": 34062,
+    "source_sha256": "1208adce436cb1edfbc794b416656674852f2c0a479867f7cd85c3a8ebe244a8",
+    "sha256": "97e7f7e74056313edfbd61d4664189104cbf830c109e39887ba4d7a8e03a482c",
+    "triangles": 8612,
     "label_text_shells_dropped": 0
   },
   "creality_sleeve.stl": {
     "source": "Creality with sleeve.stl",
-    "source_sha256": "b107d57d6587ed0a73b92ebd9e058cc40251577862851e3278aa5087197662b9",
-    "sha256": "96c03dda6f77c2c933300726bc302388a96a7ae5ad47c280942b7d690d5e308a",
-    "triangles": 34102,
+    "source_sha256": "36730434a2910e5109423f66ef9acaec3b30aee2564c0acf1932c8dd1eb94fb3",
+    "sha256": "ceff0c48b185a6faf8481cf576ea8e4384f06ee8600ca339f1adafd2e10326e4",
+    "triangles": 8680,
     "label_text_shells_dropped": 0
   },
   "protopasta_plastic.stl": {
     "source": "Protopasta Plastic clip only.stl",
-    "source_sha256": "ee9cb9fa071088b81a59a0e5e4d8d40491bcb9be33b3137b9971d5edc0546aa9",
-    "sha256": "8f700b1ad6a5f57346a99cccfd99041e9e94815a71241bc5dcf2f976e5eb948f",
-    "triangles": 12778,
+    "source_sha256": "8975e469638b9e7007fcc0119f913dca9e14e198c6835761f1800ec3978af7d5",
+    "sha256": "1f4e56971d746cd6aad1e56e77079aba73b54c7177cbbb7c8feb5940d7ddc53b",
+    "triangles": 7520,
     "label_text_shells_dropped": 0
   },
   "protopasta_plastic_sleeve.stl": {
     "source": "Protopasta Plastic with sleeve.stl",
-    "source_sha256": "e1731cb270ecda4ab8df417556d93acca927486e3347502864ecbdd68282aa69",
-    "sha256": "ccf574df5f366a26612683a59f225015844cd530e45075974b22e7a913db6f14",
-    "triangles": 12864,
+    "source_sha256": "481a18f66e748ac60871e60dfb13d98e1a6ee93b7f8515327affef2dbac88f0c",
+    "sha256": "5535991caf856179a8ede7baacd1a6363d80beb3fafaec2955e914959c842fc8",
+    "triangles": 7572,
     "label_text_shells_dropped": 0
   },
   "insignia.stl": {
     "source": "Insignia clip only.stl",
-    "source_sha256": "bc18e32f070394363ea027c7f927f342b11d65218902d4d95ef0d276713e1177",
-    "sha256": "d6c101d6bad0bf306fcbb80ec9febf29fce220fb14f3280ade01cebbe0f2e101",
-    "triangles": 19412,
+    "source_sha256": "aa93142fb4ab3759592620f86a83df8bd647598157277934473245bff4fc8a08",
+    "sha256": "93959e2f9c1e072fd917f03120057b3af3d7dbfeee9725e567fe826bd934371d",
+    "triangles": 8708,
     "label_text_shells_dropped": 0
   },
   "insignia_sleeve.stl": {
     "source": "Insignia with sleeve.stl",
-    "source_sha256": "308b33b613e67b9c0ad478e81b89bf2b422daab07ab125f29535c361d6a22887",
-    "sha256": "c4660a9b8a9683ec187472eea09873898269cc2d5509c1d5caa6517e980e037e",
-    "triangles": 17362,
+    "source_sha256": "f5a8fc1cc8eb5a12a262fcd7f3030068dbf014d74109958fdbe4a8bd99e4c3a7",
+    "sha256": "c4d9747966706f698d513146a4015e1f007f33052bb37a96a7f6928aaa54e829",
+    "triangles": 8728,
     "label_text_shells_dropped": 0
   },
   "hobby_lobby.stl": {
     "source": "Hobby Lobby clip only.stl",
-    "source_sha256": "abb9f6a8c19d41dbef2c461391369d6572b19dd99448ec4f5d67d720a9b8a7e9",
-    "sha256": "82a733e0c51d742dbea7a12620329b0c94b5c23f834c41d4862679934aad83de",
-    "triangles": 8388,
+    "source_sha256": "2ffb18a84ca16471211c8a573e8cd3241f5c56906a836707438a610ccbe338df",
+    "sha256": "9ee3423fe35a2ae3de40aed71a2a422bc7a10413c329e9cdfe3f0aff604c5c70",
+    "triangles": 8700,
     "label_text_shells_dropped": 0
   },
   "hobby_lobby_sleeve.stl": {
     "source": "Hobby Lobby with sleeve.stl",
-    "source_sha256": "104a281d9ecc74deaf203117c6c8581dc2e5d1559e465db097315e939870a2cc",
-    "sha256": "b330296bc55ffe080f3d8587a8715db7e5ae8f283d721c2c7a7908246ae5723b",
-    "triangles": 8428,
+    "source_sha256": "dc14a98a619a10ebd47d3119ab6057fb902b43400cf79babf732fed3133861d4",
+    "sha256": "b493d7e975c426337a6d83979bb2eeee30d2760f3490010f8d0335f843163930",
+    "triangles": 8768,
     "label_text_shells_dropped": 0
   },
   "marswork.stl": {

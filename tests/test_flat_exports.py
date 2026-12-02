@@ -67,7 +67,12 @@ def check(z, sleeve, style, slicer):
         assert ('with holder sleeve' in body.get('name')) == (sleeve == 'yes'), body.get('name')
         vs = vertices(body); b = bounds(vs)
         # flat and face down: the front face is on z = 0 and the whole clip is only as tall as its body is deep
-        assert abs(b[2][0]) < 1e-3 and abs(b[2][1] - spec['size'][2]) < 2e-3, (profile, b[2])
+        # (the sleeve body sets the depth; legs are only as tall as needed, so a clip-only body may be shorter)
+        assert abs(b[2][0]) < 1e-3, (profile, b[2])
+        if sleeve == 'yes':
+            assert abs(b[2][1] - spec['size'][2]) < 2e-3, (profile, b[2])
+        else:
+            assert b[2][1] <= spec['size'][2] + 2e-3, (profile, b[2])
         assert abs(b[0][1] - b[0][0] - spec['size'][0]) < 2e-3 and abs(b[1][1] - b[1][0] - spec['size'][1]) < 2e-3, (profile, b)
         assert manifold(body), f'{profile}: body is not a closed surface'
         body_bounds.append(b)
