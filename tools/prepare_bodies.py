@@ -21,6 +21,7 @@ AUTHOR = ROOT / 'author'
 VENDORS = {'bambu': 'Bambu Lab', 'cookiecad': 'Cookiecad', 'amolen': 'Amolen', 'sunlu': 'Sunlu', 'jayo': 'Jayo',
            'polymaker': 'Polymaker', 'panchroma': 'Panchroma', 'inland': 'Inland', 'insignia': 'Insignia',
            'hobby_lobby': 'Hobby Lobby',
+           'marswork': 'MarsWork',
            'protopasta': 'Protopasta', 'protopasta_plastic': 'Protopasta Plastic',
            'geeetech': 'Geeetech', 'creality': 'Creality'}
 LABEL_INLAY = 0.61

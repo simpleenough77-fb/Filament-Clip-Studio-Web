@@ -9,7 +9,7 @@
 
 It only ever ADDS. Existing entries are never removed, renamed or reordered, because saved batches refer to their ids.
 
-  Added automatically   Bambu Lab (store pages), Amolen, Geeetech, Polymaker, Panchroma, Sunlu (Shopify product feeds):
+  Added automatically   Bambu Lab (store pages), Amolen, Geeetech, MarsWork, Polymaker, Panchroma, Sunlu (Shopify product feeds):
                         new colors on products the catalog already lists, and new Bambu filament lines. Only US rows count
                         (stores list each color once per shipping region). Sunlu products that mix several materials are listed
                         by color name for a human instead.
@@ -56,6 +56,7 @@ UNREADABLE = {
 
 def keep_amolen(o): return o.get('delivery option', '') == 'U.S. to U.S.'
 def keep_geeetech(o): return o.get('ship from', '') == 'US'
+def keep_marswork(o): return o.get('type', '') == 'Filament with Spool'   # not the refill coil
 def _shipment(o):
     return next((v for k, v in o.items() if k.startswith(('shipm', 'shipping'))), None)
 
@@ -72,6 +73,7 @@ def keep_polymaker(o):
 AUTO_SHOPIFY = {
     'Amolen': dict(host='www.amolen.com', keep=keep_amolen, ids='type-color', source_name='color'),
     'Geeetech': dict(host='www.geeetech.com', keep=keep_geeetech, ids='sku', source_name='color'),
+    'MarsWork': dict(host='www.marswork3d.com', keep=keep_marswork, ids='type-color', source_name='color'),
     'Polymaker': dict(host='shop.polymaker.com', keep=keep_polymaker, ids='sku', source_name='title'),
     'Panchroma': dict(host='shop.polymaker.com', keep=keep_polymaker, ids='sku', source_name='title'),
     # Sunlu's option layouts vary a lot. Colors are added automatically only for products with a plain Color option and
@@ -80,9 +82,9 @@ AUTO_SHOPIFY = {
 }
 # Shopify vendors whose option layouts vary too much to add from automatically: new products and new variants are reported.
 WATCH_SHOPIFY = {'Jayo': 'store.jayo3d.com', 'Protopasta': 'www.protopasta.com'}
-FEED_VENDORS = {'Amolen': ['Amolen'], 'Geeetech': ['Geeetech'], 'Polymaker': ['Polymaker', 'Panchroma'],
+FEED_VENDORS = {'Amolen': ['Amolen'], 'Geeetech': ['Geeetech'], 'MarsWork': ['MarsWork'], 'Polymaker': ['Polymaker', 'Panchroma'],
                 'Sunlu': ['Sunlu'], 'Jayo': ['Jayo'], 'Protopasta': ['Protopasta Cardboard', 'Protopasta Plastic']}
-FEED_HOSTS = {'Amolen': 'www.amolen.com', 'Geeetech': 'www.geeetech.com', 'Polymaker': 'shop.polymaker.com', 'Sunlu': 'store.sunlu.com', **WATCH_SHOPIFY}
+FEED_HOSTS = {'Amolen': 'www.amolen.com', 'Geeetech': 'www.geeetech.com', 'MarsWork': 'www.marswork3d.com', 'Polymaker': 'shop.polymaker.com', 'Sunlu': 'store.sunlu.com', **WATCH_SHOPIFY}
 
 
 # Listings that mix several filament types; they were checked by hand and every US color is already in the catalog

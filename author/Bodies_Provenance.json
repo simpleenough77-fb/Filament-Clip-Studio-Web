@@ -194,5 +194,19 @@
     "sha256": "b330296bc55ffe080f3d8587a8715db7e5ae8f283d721c2c7a7908246ae5723b",
     "triangles": 8428,
     "label_text_shells_dropped": 0
+  },
+  "marswork.stl": {
+    "source": "MarsWork clip only.stl",
+    "source_sha256": "5b99b0d843695601b2eca16926b2bd36493c5d8307194d6dd3b01a14bf551001",
+    "sha256": "fcde46fab233840286a8c3277f6f6d1fb86094bebb30502f6bf5a8604d185d07",
+    "triangles": 8076,
+    "label_text_shells_dropped": 0
+  },
+  "marswork_sleeve.stl": {
+    "source": "MarsWork with sleeve.stl",
+    "source_sha256": "bc5f43c0dba7337534d1765156b115d990257c4f9bf1bba36c41a062e77b2e9b",
+    "sha256": "f5c04c0561731379c7211e09bad66d934644d78e47ea12e1fe8faa8cd16e1c50",
+    "triangles": 8096,
+    "label_text_shells_dropped": 0
   }
 }

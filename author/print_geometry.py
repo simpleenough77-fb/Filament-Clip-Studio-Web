@@ -15,6 +15,7 @@ _SUNLU=dict(width=68.0,size=(68.0,33.0,17.032),leg_inner=28.25,sleeve_top=13.1)
 _CARDBOARD=dict(width=67.0,size=(67.004,46.049,16.587),leg_inner=28.02,sleeve_top=13.1)
 PROFILES={
     'Bambu Original':_p('bambu',**_BAMBU),
+    'MarsWork 1kg':_p('marswork',68.0,(68.0,33.0,18.554),28.25,12.5,plate=3.0,bore_z=5.0),   # OpenSCAD-generated; same clip as the owner-tested Bambu Lab template clip
     'Cookiecad':_p('cookiecad',62.5,(62.5,33.0,24.118),24.0,13.25),
     'Amolen 1kg':_p('amolen',61.0,(61.102,33.0,18.0),26.0,13.1),
     'Sunlu 1kg':_p('sunlu',**_SUNLU),
