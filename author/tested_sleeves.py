@@ -4,7 +4,8 @@ An STL cannot hold support paint, so the paint the owner applied in the tested s
 applied to every vendor's sleeve body (the tunnel and the sleeve bar are the same design on every clip):
 
 * enforcer (paint code 4): the flat underside of the sleeve bar between the legs, so it is supported;
-* blocker (paint code 8): the surface of the filament bore along its middle, so no support grows inside the tunnel.
+* blocker (paint code 8): the surface of the filament bore along its middle, so no support grows inside the tunnel;
+* blocker (paint code 8): the clip's front and back end faces (the two ends of the tunnel), so no support lands on them.
 
 A 4 mm cylinder (a support-blocker part) also runs the length of the tunnel.
 """
@@ -22,7 +23,9 @@ BAR_Z=(9.0,12.0)    # underside of the sleeve bar lies in this height band
 BLOCKER_Z=5.6       # axis height of the blocker cylinder
 BLOCKER_PAD=1.0     # blocker runs this far past each end of the clip
 
-def support_paint(vertices,faces,leg_inner,bore_z=BORE_AXIS_Z):
+END_FACE_TOL=0.01   # an end face lies within this of the body's front or back (Y) extent
+
+def support_paint(vertices,faces,leg_inner,bore_z=BORE_AXIS_Z,half_length=None):
     """paint_supports code (or '') for each face of a sleeve body in the centred clip frame."""
     flags=[]
     for f in faces:
@@ -34,6 +37,7 @@ def support_paint(vertices,faces,leg_inner,bore_z=BORE_AXIS_Z):
             nx,ny,nz=nx/ln,ny/ln,nz/ln
             cx,cy,cz=(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3,(a[2]+b[2]+c[2])/3
             if nz<-0.99 and BAR_Z[0]<=cz<=BAR_Z[1] and abs(cx)<=leg_inner-1:code=ENFORCER
+            elif half_length is not None and abs(ny)>0.99 and abs(cy)>=half_length-END_FACE_TOL:code=BLOCKER
             elif abs(ny)<0.3 and math.hypot(cx,cz-bore_z)<=BORE_RADIUS and (abs(cy)<=BORE_HALF_LENGTH or max(a[1],b[1],c[1])-min(a[1],b[1],c[1])>=BORE_LONG_FACE):code=BLOCKER
         flags.append(code)
     return flags
@@ -48,4 +52,4 @@ def tunnel_blocker(height,bore_z=BORE_AXIS_Z):
 def sleeve_parts(spec,body_mesh):
     """(paint flags for the body, blocker part) for a sleeve body."""
     vertices,faces=body_mesh
-    return support_paint(vertices,faces,spec['leg_inner'],spec['bore_z']),('Tunnel support blocker',tunnel_blocker(spec['size'][1],spec['bore_z']))
+    return support_paint(vertices,faces,spec['leg_inner'],spec['bore_z'],spec['size'][1]/2),('Tunnel support blocker',tunnel_blocker(spec['size'][1],spec['bore_z']))

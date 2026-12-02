@@ -299,7 +299,12 @@ def test_clip_bodies_loaded_and_clean():
             pts = [t[i:i + 3] for t in tris for i in (0, 3, 6)]
             lo = [min(p[i] for p in pts) for i in range(3)]; hi = [max(p[i] for p in pts) for i in range(3)]
             size = spec['size']
-            assert abs(lo[2]) < 1e-3 and abs(hi[2] - size[2]) < 2e-3, f'{name}: front face must lie on z = 0, depth {size[2]}'
+            assert abs(lo[2]) < 1e-3, f'{name}: front face must lie on z = 0'
+            # Legs are only as tall as their fastener needs: the sleeve body sets the depth, the clip-only body is never taller.
+            if name.endswith('_sleeve.stl'):
+                assert abs(hi[2] - size[2]) < 2e-3, f'{name}: depth is not {size[2]}'
+            else:
+                assert hi[2] <= size[2] + 2e-3, f'{name}: taller than the profile depth {size[2]}'
             assert all(abs((hi[i] - lo[i]) - size[i]) < 2e-3 for i in range(2)), f'{name}: footprint is not {size[:2]}'
             assert all(abs(lo[i] + hi[i]) < 2e-3 for i in range(2)), f'{name}: body is not centred on X/Y'
             # Closed, consistently wound surface: every directed edge appears once, with its opposite.
