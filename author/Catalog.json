@@ -1,6 +1,6 @@
 {
-  "version": "3.17",
-  "updated": "2026-12-02",
+  "version": "3.18",
+  "updated": "2026-12-05",
   "note": "416 verified manufacturer/type/color combinations from the US Bambu Lab store product variants and Cookiecad shop/color matrix, plus the vendor lists below. Includes sold-out listings. Bundles, packaging and spool/refill duplicates excluded. Preview swatches approximate appearance. Catalog listings do not validate spool geometry or configure printing material presets. Amolen entries are limited to 1 kg spools for the initial profile. Sunlu entries are the 1 kg rolls from the US Sunlu store (store.sunlu.com), including sold-out colors; refill coils, 3 kg/5 kg large spools, 250 g minis and 0.8\u20130.9 kg rolls are excluded. Sunlu 1 kg spools have their own clip body (Sunlu 1kg). Jayo entries are the 1.1 kg rolls on Jayo's reusable plastic spool from the US Jayo store (store.jayo3d.com), including sold-out colors (Jayo ABS comes as 1 kg); cardboard-spool, transparent-spool, 5 kg, bundle and multi-roll listings are excluded. Jayo reusable spools have their own clip body (Jayo 1.1kg). Some long Bambu Lab, Cookiecad and Amolen names are shortened so they print in full on the clip; the manufacturer's original names are kept as label_aliases, so CSVs that use them still import. Polymaker and Panchroma entries are the 1 kg, 1.75 mm spools from the US Polymaker store (shop.polymaker.com), including sold-out colors; Panchroma lines are listed under the Panchroma name and all other Polymaker lines under Polymaker. Refills, 0.5/0.75/2/3/5 kg spools, 2.85 mm, bundles and multi-roll packs are excluded. Where a color exists in both old and new packaging or formula, only one entry is kept (the new one). Panchroma Matte PLA colors beyond the store feed's cutoff were taken from the product page and have no SKU. Inland entries are the 1 kg (1.0 kg, 2.2 lbs.) 1.75 mm filaments whose Micro Center product title says Cardboard Spool (microcenter.com), read from each product page on 2026-10-07; plastic-spool rolls, rolls whose title does not name the spool, 0.5 kg and larger rolls, multi-packs and resins are excluded. Availability was not recorded per store, so every entry is marked available. Protopasta entries are 1.75 mm spools from the Protopasta store (protopasta.com), read from its product feed on 2026-10-09, including sold-out colors, using the 1 kg spool; 50 g and 100 g coils, 500 g, 2 kg and larger spools, cases, 2.85 mm, subscriptions, digital items and non-filament products are excluded. Protopasta Cardboard entries use the cardboard-spool clip; Protopasta is moving gradually to plastic spools, so those entries stay in the catalog while stock lasts. Protopasta Plastic entries are the 64 1 kg spool products in the \"Now on plastic spools\" collection on proto-pasta.com (1 kg Spool filter, read from the collection pages on 2026-10-15); each repeats its Protopasta cardboard-spool entry (same SKU) where one exists, and Composite Copper, Steel and Iron PETG are new. Protopasta Plastic has its own clip body. Both print \"Protopasta\" as the manufacturer line on the clip (label_manufacturer); CSVs that say just Protopasta import as the cardboard entry (label_aliases). Creality entries are the single 1 kg spools on the US Creality store (store.creality.com) on 2026-10-09, including sold-out colors; spool-free refills, multi-packs and bundles are excluded. Creality 1 kg spools have their own clip body (Creality 1kg). Geeetech entries are the single 1 kg, 1.75 mm spools on the US Geeetech store (geeetech.com) on 2026-10-09, including sold-out colors; multi-packs and bundles are excluded. Geeetech 1 kg spools have their own clip body (Geeetech 1kg). Swatches for the new vendors are screen approximations from the color names. Insignia entries are the 1 kg, 1.75 mm spools Best Buy (bestbuy.com) sells under its Insignia brand, read from the color selectors on the product pages on 2026-11-22: PLA, PLA+, Matte PLA, Silk PLA, PLA Glitter, PLA Glow, PETG, ABS and TPU. Insignia comes on the same cardboard spool as Polymaker, but has its own clip body (Insignia 1kg) so either can change without the other. The Matte and Silk prefixes Best Buy puts on some color names are dropped because the type already says it (Matte Black is PLA Matte, Black). Colors that appear only in a color selector have no SKU and point to the product page that lists them. Hobby Lobby entries are the 1.75 mm, 330 m (2.2 lb) spools hobbylobby.com sells under the Hobby Lobby name, read from the product pages and their color selectors on 2026-11-23: PLA, PLA+, Matte PLA, Silk PLA, Luminous Green (PLA Glow), Burnt Titanium Sparkling (PLA Sparkle) and TPU; the refillable empty spool is excluded. Hobby Lobby spools have an outer flange ledge and their own clip body (Hobby Lobby 1kg). Multi-color silk names use hyphens (Black & Pink is Black-Pink); the store's own name is kept in source_color_name. Entries whose color appears only in a color selector point to the product page that lists it. MarsWork entries are the 1 kg spools (Filament with Spool) on the MarsWork store (marswork3d.com), read from its product feed on 2026-12-02, including sold-out colors: PLA Basic, PLA Matte and PLA Silk; refills, 250 g bundles and empty reusable spools are excluded. MarsWork spools take the same clip as Bambu Lab, but MarsWork has its own clip body (MarsWork 1kg) so either can change without the other. The store's -2 suffixes (Dark Blue-2) are dropped and dual and triple silks use hyphens (Dual Black Red is Black-Red); the store's own name is kept in source_color_name. MarsWork reuses Bambu Lab's color names, so most previews use Bambu Lab's swatch for the same color. The catalog is refreshed every day from the manufacturers' stores (tools/refresh_catalog.py): new colors are added and nothing is ever removed, so saved batches keep working. Cookiecad, Creality, Inland, Insignia and Hobby Lobby have no usable feed and are read through the browser. Each entry has a shop_url: the exact spool on the manufacturer's store (or Best Buy, Hobby Lobby or Micro Center), or null if the store no longer lists it.",
   "products": [
     {
@@ -1316,6 +1316,102 @@
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Yellow \u2014 approximate manufacturer swatch",
       "shop_url": "https://us.store.bambulab.com/products/petg-basic?id=703099511296864323"
+    },
+    {
+      "id": "bambu-petg-basic-hot-pink",
+      "manufacturer": "Bambu Lab",
+      "filament_type": "PETG Basic",
+      "color_name": "Hot Pink",
+      "spool_profile": "Bambu Original",
+      "source": "https://us.store.bambulab.com/products/petg-basic",
+      "source_date": "2026-12-05",
+      "source_color_name": "Hot Pink(30702)",
+      "source_color_code": "30702",
+      "source_sku_ids": [
+        "804126468832546852",
+        "804126468832546858"
+      ],
+      "shop_url": "https://us.store.bambulab.com/products/petg-basic?id=804126468832546858",
+      "available_at_refresh": true,
+      "swatch_effects": [],
+      "swatch": "#F5547C",
+      "preview_palette": [
+        "#F5547C"
+      ],
+      "swatch_method": "Approximate color from the color name; no manufacturer swatch image was available",
+      "swatch_description": "Hot Pink \u2014 approximate manufacturer swatch"
+    },
+    {
+      "id": "bambu-petg-basic-purple",
+      "manufacturer": "Bambu Lab",
+      "filament_type": "PETG Basic",
+      "color_name": "Purple",
+      "spool_profile": "Bambu Original",
+      "source": "https://us.store.bambulab.com/products/petg-basic",
+      "source_date": "2026-12-05",
+      "source_color_name": "Purple(30701)",
+      "source_color_code": "30701",
+      "source_sku_ids": [
+        "804126468832546816",
+        "804126468832546822"
+      ],
+      "shop_url": "https://us.store.bambulab.com/products/petg-basic?id=804126468832546822",
+      "available_at_refresh": true,
+      "swatch_effects": [],
+      "swatch": "#D6ABFF",
+      "preview_palette": [
+        "#D6ABFF"
+      ],
+      "swatch_method": "Approximate color from the color name; no manufacturer swatch image was available",
+      "swatch_description": "Purple \u2014 approximate manufacturer swatch"
+    },
+    {
+      "id": "bambu-petg-basic-sunflower-yellow",
+      "manufacturer": "Bambu Lab",
+      "filament_type": "PETG Basic",
+      "color_name": "Sunflower Yellow",
+      "spool_profile": "Bambu Original",
+      "source": "https://us.store.bambulab.com/products/petg-basic",
+      "source_date": "2026-12-05",
+      "source_color_name": "Sunflower Yellow(30404)",
+      "source_color_code": "30404",
+      "source_sku_ids": [
+        "804126468832546828",
+        "804126468832546834"
+      ],
+      "shop_url": "https://us.store.bambulab.com/products/petg-basic?id=804126468832546834",
+      "available_at_refresh": true,
+      "swatch_effects": [],
+      "swatch": "#FEC601",
+      "preview_palette": [
+        "#FEC601"
+      ],
+      "swatch_method": "Approximate color from the color name; no manufacturer swatch image was available",
+      "swatch_description": "Sunflower Yellow \u2014 approximate manufacturer swatch"
+    },
+    {
+      "id": "bambu-petg-basic-bright-green",
+      "manufacturer": "Bambu Lab",
+      "filament_type": "PETG Basic",
+      "color_name": "Bright Green",
+      "spool_profile": "Bambu Original",
+      "source": "https://us.store.bambulab.com/products/petg-basic",
+      "source_date": "2026-12-05",
+      "source_color_name": "Bright Green(30504)",
+      "source_color_code": "30504",
+      "source_sku_ids": [
+        "804126468832546840",
+        "804126468832546846"
+      ],
+      "shop_url": "https://us.store.bambulab.com/products/petg-basic?id=804126468832546846",
+      "available_at_refresh": true,
+      "swatch_effects": [],
+      "swatch": "#BDCF00",
+      "preview_palette": [
+        "#BDCF00"
+      ],
+      "swatch_method": "Approximate color from the color name; no manufacturer swatch image was available",
+      "swatch_description": "Bright Green \u2014 approximate manufacturer swatch"
     },
     {
       "id": "bambu-d945aa0b38ad",
@@ -11499,7 +11595,7 @@
       ],
       "swatch_method": "Initial catalog color approximation from owner/vendor listing",
       "available_at_refresh": true,
-      "shop_url": "https://www.amolen.com/products/pla-basic-high-speed"
+      "shop_url": "https://www.amolen.com/products/pla-basic-high-speed?variant=46328883413015"
     },
     {
       "id": "amolen-pla-white",
@@ -20443,7 +20539,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/01_PLA_Transparent_Rainbow.jpg?v=1779351312",
       "swatch_method": "Sunlu rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.sunlu.com/products/1-75mm-sunlu-regular16m-or-upgraded8m-rainbow-3d-printer-filament-1kg-roll?variant=50554529677594"
+      "shop_url": "https://store.sunlu.com/products/1-75mm-sunlu-regular16m-or-upgraded8m-rainbow-3d-printer-filament-1kg-roll"
     },
     {
       "id": "sunlu-platprb-rb02",
@@ -20483,7 +20579,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/02_PLA_Transparent_Rainbow.jpg?v=1779351314",
       "swatch_method": "Sunlu rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.sunlu.com/products/1-75mm-sunlu-regular16m-or-upgraded8m-rainbow-3d-printer-filament-1kg-roll?variant=50554530300186"
+      "shop_url": "https://store.sunlu.com/products/1-75mm-sunlu-regular16m-or-upgraded8m-rainbow-3d-printer-filament-1kg-roll"
     },
     {
       "id": "sunlu-platprb-rb03",
@@ -20521,7 +20617,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/03_PLA_Transparent_Rainbow.jpg?v=1779351317",
       "swatch_method": "Sunlu rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.sunlu.com/products/1-75mm-sunlu-regular16m-or-upgraded8m-rainbow-3d-printer-filament-1kg-roll?variant=50554530562330"
+      "shop_url": "https://store.sunlu.com/products/1-75mm-sunlu-regular16m-or-upgraded8m-rainbow-3d-printer-filament-1kg-roll"
     },
     {
       "id": "sunlu-platprb-rb04",
@@ -20557,7 +20653,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0152/6507/1190/files/04_PLA_Transparent_Rainbow.jpg?v=1779351321",
       "swatch_method": "Sunlu rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.sunlu.com/products/1-75mm-sunlu-regular16m-or-upgraded8m-rainbow-3d-printer-filament-1kg-roll?variant=50554531512602"
+      "shop_url": "https://store.sunlu.com/products/1-75mm-sunlu-regular16m-or-upgraded8m-rainbow-3d-printer-filament-1kg-roll"
     },
     {
       "id": "sunlu-platk-bk",
@@ -28883,7 +28979,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLATPRB-C-01.jpg?v=1779781293",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-pla-transparent-rainbow-1-1kg-3d-filament?variant=55846620528945"
+      "shop_url": null
     },
     {
       "id": "jayo-platprb-02",
@@ -28929,7 +29025,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLATPRB-C-02.jpg?v=1779781293",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-pla-transparent-rainbow-1-1kg-3d-filament?variant=55846620561713"
+      "shop_url": null
     },
     {
       "id": "jayo-platprb-03",
@@ -28973,7 +29069,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLATPRB-C-03.jpg?v=1779781294",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-pla-transparent-rainbow-1-1kg-3d-filament?variant=55846620594481"
+      "shop_url": null
     },
     {
       "id": "jayo-platprb-04",
@@ -29015,7 +29111,7 @@
       "swatch_source": null,
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-pla-transparent-rainbow-1-1kg-3d-filament?variant=55846620627249"
+      "shop_url": null
     },
     {
       "id": "jayo-plarb-01",
@@ -29055,7 +29151,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLARB-C-01.jpg?v=1779781291",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-pla-rainbow-1-1kg-3d-filament?variant=55846613647665"
+      "shop_url": null
     },
     {
       "id": "jayo-plarb-02",
@@ -29095,7 +29191,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLARB-C-02.jpg?v=1779781291",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-pla-rainbow-1-1kg-3d-filament?variant=55846613680433"
+      "shop_url": null
     },
     {
       "id": "jayo-plarb-03",
@@ -29133,7 +29229,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLARB-C-03.jpg?v=1779781293",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-pla-rainbow-1-1kg-3d-filament?variant=55846613713201"
+      "shop_url": null
     },
     {
       "id": "jayo-plarb-04",
@@ -29169,7 +29265,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLARB-C-04.jpg?v=1779781293",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-pla-rainbow-1-1kg-3d-filament?variant=55846613745969"
+      "shop_url": null
     },
     {
       "id": "jayo-platk-bk",
@@ -31909,7 +32005,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLASKRB-C-01.jpg?v=1779875249",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-silkpla-rainbow-1-1kg-3d-filament?variant=55846650118449"
+      "shop_url": null
     },
     {
       "id": "jayo-skrb-02",
@@ -31955,7 +32051,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLASKRB-C-02.jpg?v=1779875250",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-silkpla-rainbow-1-1kg-3d-filament?variant=55846650151217"
+      "shop_url": null
     },
     {
       "id": "jayo-skrb-03",
@@ -31999,7 +32095,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLASKRB-C-03.jpg?v=1779875249",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-silkpla-rainbow-1-1kg-3d-filament?variant=55846650183985"
+      "shop_url": null
     },
     {
       "id": "jayo-skrb-04",
@@ -32041,7 +32137,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLASKRB-C-04.jpg?v=1779875249",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-silkpla-rainbow-1-1kg-3d-filament?variant=55846650216753"
+      "shop_url": null
     },
     {
       "id": "jayo-skrb-05",
@@ -32081,7 +32177,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLASKRB-C-05.jpg?v=1779875249",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-silkpla-rainbow-1-1kg-3d-filament?variant=55846650249521"
+      "shop_url": null
     },
     {
       "id": "jayo-skrb-06",
@@ -32121,7 +32217,7 @@
       "swatch_source": "https://cdn.shopify.com/s/files/1/0742/7666/7697/files/PLASKRB-C-06.jpg?v=1779875249",
       "swatch_method": "Jayo rainbow variant; palette is a generic multicolor approximation, not the exact sequence",
       "available_at_refresh": true,
-      "shop_url": "https://store.jayo3d.com/products/reusable-spool-jayo-silkpla-rainbow-1-1kg-3d-filament?variant=55846650282289"
+      "shop_url": null
     },
     {
       "id": "jayo-plaplussktc-bkplusgdpluspp",
