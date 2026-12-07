@@ -9,6 +9,10 @@ AUTHOR=ROOT/'author'; GENERATED=ROOT/'Generated'; CACHE=ROOT/'.cache'
 _CATALOG_FILE=json.loads((AUTHOR/'Catalog.json').read_text())
 CATALOG=_CATALOG_FILE['products']; CATALOG_UPDATED=_CATALOG_FILE.get('updated','')
 PRODUCTS={p['id']:p for p in CATALOG}
+# Advanced option: a clip may be printed on another brand's spool geometry (refills wound onto
+# other spools). Each geometry is named after the manufacturer whose spool it was fitted to.
+GEOMETRY_NAMES={}
+for _p in CATALOG:GEOMETRY_NAMES.setdefault(_p['spool_profile'],_p['manufacturer'])
 PRINTERS=json.loads((AUTHOR/'Printers.json').read_text())
 PRINTER_ALIASES=json.loads((AUTHOR/'Printer_Aliases.json').read_text())
 from slicers import SLICERS,DEFAULT_FOR_BRAND
@@ -68,15 +72,25 @@ def validate(data, allow_empty=False):
     for r in rows:
         if r.get('product') not in PRODUCTS:raise ValueError('A product is not in the approved catalog.')
         p=PRODUCTS[r['product']]
-        profile=p['spool_profile'] # Author-maintained manufacturer/spool mapping
-        if profile not in PROFILES:raise ValueError('Choose an accepted spool profile.')
+        default=p['spool_profile'] # Author-maintained manufacturer/spool mapping
+        profile=geometry_profile(r['spool_geometry']) if r.get('spool_geometry') else default
+        if profile not in PROFILES:raise ValueError('Choose an available spool geometry.')
         n=r.get('quantity',1)
         if isinstance(n,bool) or str(n)!=str(int(n)) or not 1<=int(n)<=100:raise ValueError('Quantities must be whole numbers from 1 to 100.')
         swatch=r.get('swatch') or p.get('swatch')
         if swatch:swatch=valid_color(swatch)
-        clean.append(dict(product=p['id'],quantity=int(n),spool_profile=profile,swatch=swatch))
+        row=dict(product=p['id'],quantity=int(n),spool_profile=profile,swatch=swatch)
+        if profile!=default:row['spool_geometry']=profile
+        clean.append(row)
     if sum(r['quantity'] for r in clean)>100:raise ValueError('Limit each batch to 100 clips.')
     return dict(rows=clean,settings=s)
+
+def geometry_profile(value):
+    """A spool geometry given as its profile id ("Bambu Original") or its name ("Bambu Lab"); None when unknown."""
+    v=_norm(value)
+    for profile,name in GEOMETRY_NAMES.items():
+        if v and v in (_norm(profile),_norm(name)):return profile
+    return None
 
 def luminance(hex):
     vals=[int(hex[i:i+2],16)/255 for i in (1,3,5)]
@@ -284,9 +298,10 @@ async def generate(key,ack=False):
     variants+=extra
     write_batch(out/'Filament_Labels.3mf',variants,plates,s,PRINTERS[s['printer']],AUTHOR,s['slicer'])
     with (out/'Labels.csv').open('w',encoding='utf-8-sig',newline='') as f:
-        w=csv.writer(f);w.writerow(['manufacturer','filament_type','color_name','quantity'])
+        geo=any(r.get('spool_geometry') for r in checks)
+        w=csv.writer(f);w.writerow(['manufacturer','filament_type','color_name','quantity']+(['spool_geometry'] if geo else []))
         for r in checks:
-            p=PRODUCTS[r['product']];w.writerow([p['manufacturer'],p['filament_type'],p['color_name'],r['quantity']])
+            p=PRODUCTS[r['product']];w.writerow([p['manufacturer'],p['filament_type'],p['color_name'],r['quantity']]+([GEOMETRY_NAMES[r['spool_geometry']] if r.get('spool_geometry') else ''] if geo else []))
     archive=out.with_suffix('.zip')
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         for file in out.iterdir():z.write(file,file.name)
@@ -370,8 +385,10 @@ def import_csv(text, capacity=100):
             loose=[_norm(x) for x in triple_raw]
             match=[p for p in CATALOG if loose==[_norm(p[k]) for k in required[:3]] or loose in [[_norm(v) for v in a] for a in p.get('label_aliases',[])]]
             if len(match)>1:match=[]
+        geo_raw=(record.get('spool_geometry') or '').strip();geo=geometry_profile(geo_raw) if geo_raw else None
         if record.get('_extra'):reason='Extra CSV fields; quote names containing commas.'
         elif len(match)!=1:reason=explain_unknown(*triple_raw)
+        elif geo_raw and not geo:reason=f'Spool geometry “{_show(geo_raw)}” is not available. Leave it blank for the manufacturer\'s own spool, or use one of: '+', '.join(sorted(GEOMETRY_NAMES.values(),key=str.casefold))+'.'
         try:
             qty=(record.get('quantity') or '').strip()
             if not re.fullmatch(r'[0-9]+',qty) or not 1<=int(qty)<=100:raise ValueError()
@@ -380,5 +397,7 @@ def import_csv(text, capacity=100):
             qty=0;reason=reason or 'Quantity must be a whole number from 1 to 100.'
         if not reason and (total+qty>capacity or len(rows)>=100):reason='This row would exceed the 100-clip batch limit; reduce quantities or choose Replace current batch.'
         if reason:skipped.append(dict(row=line,**{k:record.get(k) or '' for k in required},reason=reason));continue
-        rows.append(dict(product=match[0]['id'],quantity=qty,swatch=match[0]['swatch']));total+=qty
+        row=dict(product=match[0]['id'],quantity=qty,swatch=match[0]['swatch'])
+        if geo and geo!=match[0]['spool_profile']:row['spool_geometry']=geo
+        rows.append(row);total+=qty
     return dict(rows=rows,skipped=skipped,imported=len(rows),total=total,catalog_updated=CATALOG_UPDATED)
