@@ -512,6 +512,41 @@ def test_sleeve_objects_carry_their_own_manual_supports():
     assert 'enable_support' not in object_meta('bambu-256x256', 'bambu_studio', sleeve)                  # Bambu writer unchanged
 
 
+def test_advanced_spool_geometry():
+    jayo = next(p for p in g.CATALOG if p['manufacturer'] == 'Jayo')
+    # Every catalog geometry has a name; names and ids are both accepted.
+    assert set(g.GEOMETRY_NAMES) == {p['spool_profile'] for p in g.CATALOG}
+    assert g.geometry_profile('Bambu Lab') == g.geometry_profile('bambu original') == 'Bambu Original'
+    assert g.geometry_profile('Nope') is None and g.geometry_profile('') is None
+    # Override: Jayo text on a Bambu Lab clip. Choosing the manufacturer's own geometry is not an override.
+    rows = g.validate(dict(rows=[dict(product=jayo['id'], quantity=2, spool_geometry='Bambu Original'),
+                                 dict(product=jayo['id'], quantity=1, spool_geometry=jayo['spool_profile']),
+                                 dict(product=jayo['id'], quantity=1)], settings={}))['rows']
+    assert rows[0]['spool_profile'] == 'Bambu Original' and rows[0]['spool_geometry'] == 'Bambu Original'
+    assert rows[1]['spool_profile'] == rows[2]['spool_profile'] == jayo['spool_profile']
+    assert 'spool_geometry' not in rows[1] and 'spool_geometry' not in rows[2]
+    try:
+        g.validate(dict(rows=[dict(product=jayo['id'], quantity=1, spool_geometry='Made Up')], settings={}))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('an unknown spool geometry must be rejected')
+    # CSV: optional column, by name; blank keeps the manufacturer's own spool; unknown names are skipped with a reason.
+    line = f"{jayo['manufacturer']},{jayo['filament_type']},\"{jayo['color_name']}\""
+    d = g.import_csv(f"manufacturer,filament_type,color_name,quantity,spool_geometry\n{line},2,Bambu Lab\n{line},1,\n{line},1,Nope\n")
+    assert d['imported'] == 2 and len(d['skipped']) == 1 and 'Spool geometry' in d['skipped'][0]['reason']
+    assert d['rows'][0]['spool_geometry'] == 'Bambu Original' and 'spool_geometry' not in d['rows'][1]
+    # Saved batches keep the override.
+    import batch_library
+    kept = batch_library.clean_draft(dict(rows=[dict(product=jayo['id'], quantity=1, spool_geometry='Bambu Original')], settings={}), g.validate)
+    assert kept['rows'][0]['spool_geometry'] == 'Bambu Original'
+    studio = (ROOT / 'studio.html').read_text(encoding='utf-8')
+    assert 'id="advanced"' in studio and 'Spool geometry<select data-field="spool_geometry">' in studio
+    assert '<label>Filament manufacturer<select data-field="manufacturer">' in studio
+    features = (ROOT / 'batch_features.js').read_text(encoding='utf-8')
+    assert 'row.spool_geometry' in features and "'spool_geometry'" in features
+
+
 if __name__ == '__main__':
     failures = 0
     for name, fn in sorted(globals().items()):

@@ -11,8 +11,9 @@ function queueSave(data){
 }
 function applyDraft(d){
  if(!d||!Array.isArray(d.rows)||d.rows.some(r=>!product(r.product)))throw Error('This batch includes a filament no longer available in the catalog. Your current batch was kept.');
+ if(d.rows.some(r=>r.spool_geometry&&!geometryNames[r.spool_geometry]))throw Error('This batch uses a spool geometry that is no longer available. Your current batch was kept.');
  if(d.rows.some(r=>!Number.isInteger(r.quantity)||r.quantity<1)||d.rows.reduce((n,r)=>n+r.quantity,0)>100)throw Error('Batch quantities must be whole numbers, with no more than 100 clips.');
- rows=clone(d.rows);
+ rows=clone(d.rows);if(rows.some(r=>r.spool_geometry))$('advanced').checked=true;
  $('holder_sleeve').value=d.settings?.holder_sleeve||'no';
  for(const k of ['printer','slicer','multicolor','font','type_size','vendor_size','color_size','style','holder_sleeve','nfc','tag_size','body_mode','text_mode']){
   if(d.settings?.[k]!==undefined){const el=$(k),v=String(d.settings[k]);if(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===v))el.value=v;}
@@ -43,20 +44,20 @@ $('undoBatch').onclick=()=>busy('Restoring previous batch…',async()=>{
 });
 function mergedRows(input){
  let result=[],map=new Map();
- for(const row of input){let key=JSON.stringify([row.product,row.swatch||product(row.product)?.swatch]);if(map.has(key))map.get(key).quantity+=row.quantity;else{let copy=clone(row);map.set(key,copy);result.push(copy);}}
+ for(const row of input){let key=JSON.stringify([row.product,row.swatch||product(row.product)?.swatch,row.spool_geometry||'']);if(map.has(key))map.get(key).quantity+=row.quantity;else{let copy=clone(row);map.set(key,copy);result.push(copy);}}
  if(result.some(r=>!Number.isInteger(r.quantity)||r.quantity<1)||result.reduce((n,r)=>n+r.quantity,0)>100)throw Error('Use whole quantities and no more than 100 clips per batch.');
  return result;
 }
 $('merge').onclick=()=>busy('Merging duplicates…',async()=>{let next=mergedRows(rows),count=rows.length-next.length;rememberUndo();rows=next;invalidate();renderRows();$('importReport').textContent=`Merged ${count} duplicate row${count===1?'':'s'}. Clip quantities are unchanged.`;});
-function csvForRows(input){const quote=s=>'"'+String(s).replaceAll('"','""')+'"';return '\uFEFF'+[['manufacturer','filament_type','color_name','quantity'],...input.map(r=>{let p=product(r.product);return [p.manufacturer,p.filament_type,p.color_name,r.quantity];})].map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';}
+function csvForRows(input){const quote=s=>'"'+String(s).replaceAll('"','""')+'"',geo=input.some(r=>r.spool_geometry);return '\uFEFF'+[['manufacturer','filament_type','color_name','quantity',...(geo?['spool_geometry']:[])],...input.map(r=>{let p=product(r.product);return [p.manufacturer,p.filament_type,p.color_name,r.quantity,...(geo?[r.spool_geometry?geometryName(r.spool_geometry):'']:[])];})].map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';}
 $('exportCsv').onclick=()=>busy('Preparing CSV…',async()=>{
  if(!rows.length)throw Error('Add at least one label before downloading CSV.');mergedRows(rows);
  const url=URL.createObjectURL(new Blob([csvForRows(rows)],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download=($('batchName').value.trim().replace(/[^\p{L}\p{N} _-]/gu,'-')||'Labels')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 async function importText(text){
  const mode=$('importMode').value,d=await api('/csv',{csv:text,mode,existing:rows});
- if(d.rows.length){let next=mergedRows(mode==='add'?[...rows,...d.rows]:d.rows);rememberUndo();rows=next;invalidate();renderRows();}
- $('importReport').innerHTML=`<p>${d.imported} CSV records imported (${d.total} clips ${mode==='add'?'added':'loaded'}). ${d.skipped.length} records skipped. Current batch: ${rows.reduce((n,r)=>n+r.quantity,0)} clips.${!d.rows.length?' Your existing batch was kept.':''}</p>`+(d.skipped.length?`<div class="scroll-table"><table><thead><tr><th>CSV row</th><th>Manufacturer</th><th>Type</th><th>Color / name</th><th>Quantity</th><th>Reason</th></tr></thead><tbody>${d.skipped.map(r=>`<tr><td>${r.row}</td><td>${esc(r.manufacturer)}</td><td>${esc(r.filament_type)}</td><td>${esc(r.color_name)}</td><td>${esc(r.quantity)}</td><td>${esc(r.reason)}</td></tr>`).join('')}</tbody></table></div><p class="small">${d.catalog_updated?`The catalog was last refreshed ${esc(d.catalog_updated)} and is checked against the manufacturers\' stores every day. `:''}Still missing after you fix typos? <a href="https://github.com/simpleenough77-fb/Filament-Clip-Studio-Web/issues/new?template=spool-request.yml" target="_blank" rel="noopener" style="color:#83b0ea">Ask for it to be added</a>.</p>`:'');
+ if(d.rows.length){let next=mergedRows(mode==='add'?[...rows,...d.rows]:d.rows);rememberUndo();rows=next;if(rows.some(r=>r.spool_geometry))$('advanced').checked=true;invalidate();renderRows();}
+ $('importReport').innerHTML=`<p>${d.imported} CSV records imported (${d.total} clips ${mode==='add'?'added':'loaded'}). ${d.skipped.length} records skipped. Current batch: ${rows.reduce((n,r)=>n+r.quantity,0)} clips.${!d.rows.length?' Your existing batch was kept.':''}</p>`+(d.skipped.length?`<div class="scroll-table"><table><thead><tr><th>CSV row</th><th>Filament manufacturer</th><th>Type</th><th>Color / name</th><th>Quantity</th><th>Reason</th></tr></thead><tbody>${d.skipped.map(r=>`<tr><td>${r.row}</td><td>${esc(r.manufacturer)}</td><td>${esc(r.filament_type)}</td><td>${esc(r.color_name)}</td><td>${esc(r.quantity)}</td><td>${esc(r.reason)}</td></tr>`).join('')}</tbody></table></div><p class="small">${d.catalog_updated?`The catalog was last refreshed ${esc(d.catalog_updated)} and is checked against the manufacturers\' stores every day. `:''}Still missing after you fix typos? <a href="https://github.com/simpleenough77-fb/Filament-Clip-Studio-Web/issues/new?template=spool-request.yml" target="_blank" rel="noopener" style="color:#83b0ea">Ask for it to be added</a>.</p>`:'');
 }
 $('import').onclick=()=>$('file').click();$('file').onchange=()=>busy('Reading CSV…',async()=>{try{if($('file').files.length)await importText(await $('file').files[0].text());}finally{$('file').value='';}});
 $('pasteRows').onclick=()=>{$('pastePanel').classList.remove('hidden');$('pasteText').focus();};
@@ -91,7 +92,7 @@ $('printer').addEventListener('change',()=>{const p=currentPrinter();$('slicer')
 $('slicer').addEventListener('change',syncPrinter);$('multicolor').addEventListener('change',syncPrinter);
 
 Promise.all([fetch('/catalog').then(r=>r.json()),fetch('/library').then(r=>r.json())]).then(([d,library])=>{
- catalog=d.products;fonts=d.fonts;printerList=d.printers;slicerList=d.slicers;fillPrinters();$('font').innerHTML=options(sortAZ(fonts),fonts[0]);
+ catalog=d.products;geometryNames={};for(const p of catalog)geometryNames[p.spool_profile]??=p.manufacturer;try{$('advanced').checked=localStorage.getItem('clip-studio-advanced')==='1';}catch{}fonts=d.fonts;printerList=d.printers;slicerList=d.slicers;fillPrinters();$('font').innerHTML=options(sortAZ(fonts),fonts[0]);
  rows=[catalog.find(p=>p.color_name==='Blue'&&p.manufacturer==='Bambu Lab'),catalog.find(p=>p.color_name==='Dark Magic'&&p.filament_type==='PLA')].map(p=>({product:p.id,quantity:1,swatch:p.swatch}));
  let saved;try{saved=JSON.parse(localStorage.getItem('clip-label-draft')||'null');}catch{}
  saved=saved||library.draft||d.draft;
