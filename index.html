@@ -70,6 +70,7 @@ a.button.secondary{background:#243141;color:#e5ebf3}a.text{color:#83b0ea}
 <div class="brands" id="brandList">
 <div class="brand-card"><h3>Bambu Lab</h3><div class="count">Fitted and tested</div></div>
 <div class="brand-card"><h3>MarsWork</h3><div class="count">1 kg spools &middot; fitted and tested</div></div>
+<div class="brand-card"><h3>Shimmerfil</h3><div class="count">1 kg spools &middot; fitted and tested</div></div>
 <div class="brand-card"><h3>Cookiecad</h3><div class="count">Fitted and tested</div></div>
 <div class="brand-card"><h3>Amolen</h3><div class="count">Fitted and tested</div></div>
 <div class="brand-card"><h3>Sunlu</h3><div class="count">1 kg rolls &middot; fitted and tested</div></div>
@@ -126,7 +127,7 @@ a.button.secondary{background:#243141;color:#e5ebf3}a.text{color:#83b0ea}
   for(const r of rows.slice(1)){if(!r[0])continue;const b=by.get(r[0])||{types:new Set(),n:0};b.types.add(r[1]);b.n++;by.set(r[0],b);}
   if(!by.size)return;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  document.getElementById('brandList').innerHTML=[...by].map(([m,b])=>`<div class="brand-card"><h3>${esc(m)}</h3><div class="count">${({Sunlu:'1 kg rolls',Jayo:'1.1 kg reusable spools',Polymaker:'1 kg spools',Panchroma:'1 kg spools',Inland:'Cardboard spools',Insignia:'Cardboard spools (Best Buy)','Hobby Lobby':'1 kg spools',MarsWork:'1 kg spools',Geeetech:'1 kg spools',Creality:'1 kg spools','Protopasta Cardboard':'Cardboard spools','Protopasta Plastic':'1 kg plastic spools'}[m]||'')?({Sunlu:'1 kg rolls',Jayo:'1.1 kg reusable spools',Polymaker:'1 kg spools',Panchroma:'1 kg spools',Inland:'Cardboard spools',Insignia:'Cardboard spools (Best Buy)','Hobby Lobby':'1 kg spools',MarsWork:'1 kg spools',Geeetech:'1 kg spools',Creality:'1 kg spools','Protopasta Cardboard':'Cardboard spools','Protopasta Plastic':'1 kg plastic spools'}[m])+' &middot; fitted and tested':'Fitted and tested'} &middot; ${b.types.size} types &middot; ${b.n} colors</div></div>`).join('');
+  document.getElementById('brandList').innerHTML=[...by].map(([m,b])=>`<div class="brand-card"><h3>${esc(m)}</h3><div class="count">${({Sunlu:'1 kg rolls',Jayo:'1.1 kg reusable spools',Polymaker:'1 kg spools',Panchroma:'1 kg spools',Inland:'Cardboard spools',Insignia:'Cardboard spools (Best Buy)','Hobby Lobby':'1 kg spools',MarsWork:'1 kg spools',Shimmerfil:'1 kg spools',Geeetech:'1 kg spools',Creality:'1 kg spools','Protopasta Cardboard':'Cardboard spools','Protopasta Plastic':'1 kg plastic spools'}[m]||'')?({Sunlu:'1 kg rolls',Jayo:'1.1 kg reusable spools',Polymaker:'1 kg spools',Panchroma:'1 kg spools',Inland:'Cardboard spools',Insignia:'Cardboard spools (Best Buy)','Hobby Lobby':'1 kg spools',MarsWork:'1 kg spools',Shimmerfil:'1 kg spools',Geeetech:'1 kg spools',Creality:'1 kg spools','Protopasta Cardboard':'Cardboard spools','Protopasta Plastic':'1 kg plastic spools'}[m])+' &middot; fitted and tested':'Fitted and tested'} &middot; ${b.types.size} types &middot; ${b.n} colors</div></div>`).join('');
  }catch(e){/* keep the static list */}
 })();
 </script>

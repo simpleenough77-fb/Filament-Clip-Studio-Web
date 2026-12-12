@@ -208,5 +208,19 @@
     "sha256": "f5c04c0561731379c7211e09bad66d934644d78e47ea12e1fe8faa8cd16e1c50",
     "triangles": 8096,
     "label_text_shells_dropped": 0
+  },
+  "shimmerfil.stl": {
+    "source": "Shimmerfil clip only.stl",
+    "source_sha256": "4cbd25cccc84c644138a66c29b3ec0359047df7341779dfd6e1a057df17b8ac9",
+    "sha256": "65a3e71cb158e0b3267a3aa08557e62368c8ae546b2fce4113a0e26a765f1cbf",
+    "triangles": 8668,
+    "label_text_shells_dropped": 0
+  },
+  "shimmerfil_sleeve.stl": {
+    "source": "Shimmerfil with sleeve.stl",
+    "source_sha256": "1c139cf9cf20c27c5fd9409621633370412207807594e673d0d5e2c8bbbf4753",
+    "sha256": "a62a4d3bf17610d2a690ee02f5af2c768ecfade39396ef0389ff8bfbc1508de6",
+    "triangles": 8736,
+    "label_text_shells_dropped": 0
   }
 }

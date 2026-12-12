@@ -28,6 +28,7 @@ PROFILES={
     'Protopasta':_p('protopasta',74.4,(74.4,33,13.496),29.5,12.5,plate=3.0,bore_z=5.0),   # cardboard spool: outer legs plus spiked inner legs
     'Protopasta Plastic':_p('protopasta_plastic',65.1,(65.1,37,19.376),27.05,12.5,plate=3.0,bore_z=5.0),   # 4 mm channel legs grip the flange bead
     'Geeetech 1kg':_p('geeetech',54,(54,56.4,16.019),23,12.5,plate=3.0,bore_z=5.0),   # oval buttons
+    'Shimmerfil 1kg':_p('shimmerfil',64.4,(64.4,33,17.644),25.2,12.5,plate=3.0,bore_z=5.0),   # outer legs latch the flange ledge (6.7 mm ledge)
     'Creality 1kg':_p('creality',72.4,(72.4,33,13.496),28.2,12.5,plate=3.0,bore_z=5.0),   # outer legs latch the flange ledge
 }
 def body_code(profile,sleeve=False):

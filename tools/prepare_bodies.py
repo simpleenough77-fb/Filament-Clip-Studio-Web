@@ -22,6 +22,7 @@ VENDORS = {'bambu': 'Bambu Lab', 'cookiecad': 'Cookiecad', 'amolen': 'Amolen', '
            'polymaker': 'Polymaker', 'panchroma': 'Panchroma', 'inland': 'Inland', 'insignia': 'Insignia',
            'hobby_lobby': 'Hobby Lobby',
            'marswork': 'MarsWork',
+           'shimmerfil': 'Shimmerfil',
            'protopasta': 'Protopasta', 'protopasta_plastic': 'Protopasta Plastic',
            'geeetech': 'Geeetech', 'creality': 'Creality'}
 LABEL_INLAY = 0.61

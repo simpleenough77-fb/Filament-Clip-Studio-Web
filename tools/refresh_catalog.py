@@ -51,6 +51,7 @@ UNREADABLE = {
     'Inland': 'Micro Center blocks automated requests',
     'Insignia': 'Best Buy publishes no product feed',
     'Hobby Lobby': 'its store publishes no product feed',
+    'Shimmerfil': 'it sells only on Amazon, which publishes no product feed; entries come from SpoolFinder by hand',
 }
 
 

@@ -1,7 +1,7 @@
 {
-  "version": "3.18",
-  "updated": "2026-12-05",
-  "note": "416 verified manufacturer/type/color combinations from the US Bambu Lab store product variants and Cookiecad shop/color matrix, plus the vendor lists below. Includes sold-out listings. Bundles, packaging and spool/refill duplicates excluded. Preview swatches approximate appearance. Catalog listings do not validate spool geometry or configure printing material presets. Amolen entries are limited to 1 kg spools for the initial profile. Sunlu entries are the 1 kg rolls from the US Sunlu store (store.sunlu.com), including sold-out colors; refill coils, 3 kg/5 kg large spools, 250 g minis and 0.8\u20130.9 kg rolls are excluded. Sunlu 1 kg spools have their own clip body (Sunlu 1kg). Jayo entries are the 1.1 kg rolls on Jayo's reusable plastic spool from the US Jayo store (store.jayo3d.com), including sold-out colors (Jayo ABS comes as 1 kg); cardboard-spool, transparent-spool, 5 kg, bundle and multi-roll listings are excluded. Jayo reusable spools have their own clip body (Jayo 1.1kg). Some long Bambu Lab, Cookiecad and Amolen names are shortened so they print in full on the clip; the manufacturer's original names are kept as label_aliases, so CSVs that use them still import. Polymaker and Panchroma entries are the 1 kg, 1.75 mm spools from the US Polymaker store (shop.polymaker.com), including sold-out colors; Panchroma lines are listed under the Panchroma name and all other Polymaker lines under Polymaker. Refills, 0.5/0.75/2/3/5 kg spools, 2.85 mm, bundles and multi-roll packs are excluded. Where a color exists in both old and new packaging or formula, only one entry is kept (the new one). Panchroma Matte PLA colors beyond the store feed's cutoff were taken from the product page and have no SKU. Inland entries are the 1 kg (1.0 kg, 2.2 lbs.) 1.75 mm filaments whose Micro Center product title says Cardboard Spool (microcenter.com), read from each product page on 2026-10-07; plastic-spool rolls, rolls whose title does not name the spool, 0.5 kg and larger rolls, multi-packs and resins are excluded. Availability was not recorded per store, so every entry is marked available. Protopasta entries are 1.75 mm spools from the Protopasta store (protopasta.com), read from its product feed on 2026-10-09, including sold-out colors, using the 1 kg spool; 50 g and 100 g coils, 500 g, 2 kg and larger spools, cases, 2.85 mm, subscriptions, digital items and non-filament products are excluded. Protopasta Cardboard entries use the cardboard-spool clip; Protopasta is moving gradually to plastic spools, so those entries stay in the catalog while stock lasts. Protopasta Plastic entries are the 64 1 kg spool products in the \"Now on plastic spools\" collection on proto-pasta.com (1 kg Spool filter, read from the collection pages on 2026-10-15); each repeats its Protopasta cardboard-spool entry (same SKU) where one exists, and Composite Copper, Steel and Iron PETG are new. Protopasta Plastic has its own clip body. Both print \"Protopasta\" as the manufacturer line on the clip (label_manufacturer); CSVs that say just Protopasta import as the cardboard entry (label_aliases). Creality entries are the single 1 kg spools on the US Creality store (store.creality.com) on 2026-10-09, including sold-out colors; spool-free refills, multi-packs and bundles are excluded. Creality 1 kg spools have their own clip body (Creality 1kg). Geeetech entries are the single 1 kg, 1.75 mm spools on the US Geeetech store (geeetech.com) on 2026-10-09, including sold-out colors; multi-packs and bundles are excluded. Geeetech 1 kg spools have their own clip body (Geeetech 1kg). Swatches for the new vendors are screen approximations from the color names. Insignia entries are the 1 kg, 1.75 mm spools Best Buy (bestbuy.com) sells under its Insignia brand, read from the color selectors on the product pages on 2026-11-22: PLA, PLA+, Matte PLA, Silk PLA, PLA Glitter, PLA Glow, PETG, ABS and TPU. Insignia comes on the same cardboard spool as Polymaker, but has its own clip body (Insignia 1kg) so either can change without the other. The Matte and Silk prefixes Best Buy puts on some color names are dropped because the type already says it (Matte Black is PLA Matte, Black). Colors that appear only in a color selector have no SKU and point to the product page that lists them. Hobby Lobby entries are the 1.75 mm, 330 m (2.2 lb) spools hobbylobby.com sells under the Hobby Lobby name, read from the product pages and their color selectors on 2026-11-23: PLA, PLA+, Matte PLA, Silk PLA, Luminous Green (PLA Glow), Burnt Titanium Sparkling (PLA Sparkle) and TPU; the refillable empty spool is excluded. Hobby Lobby spools have an outer flange ledge and their own clip body (Hobby Lobby 1kg). Multi-color silk names use hyphens (Black & Pink is Black-Pink); the store's own name is kept in source_color_name. Entries whose color appears only in a color selector point to the product page that lists it. MarsWork entries are the 1 kg spools (Filament with Spool) on the MarsWork store (marswork3d.com), read from its product feed on 2026-12-02, including sold-out colors: PLA Basic, PLA Matte and PLA Silk; refills, 250 g bundles and empty reusable spools are excluded. MarsWork spools take the same clip as Bambu Lab, but MarsWork has its own clip body (MarsWork 1kg) so either can change without the other. The store's -2 suffixes (Dark Blue-2) are dropped and dual and triple silks use hyphens (Dual Black Red is Black-Red); the store's own name is kept in source_color_name. MarsWork reuses Bambu Lab's color names, so most previews use Bambu Lab's swatch for the same color. The catalog is refreshed every day from the manufacturers' stores (tools/refresh_catalog.py): new colors are added and nothing is ever removed, so saved batches keep working. Cookiecad, Creality, Inland, Insignia and Hobby Lobby have no usable feed and are read through the browser. Each entry has a shop_url: the exact spool on the manufacturer's store (or Best Buy, Hobby Lobby or Micro Center), or null if the store no longer lists it.",
+  "version": "3.19",
+  "updated": "2026-12-11",
+  "note": "416 verified manufacturer/type/color combinations from the US Bambu Lab store product variants and Cookiecad shop/color matrix, plus the vendor lists below. Includes sold-out listings. Bundles, packaging and spool/refill duplicates excluded. Preview swatches approximate appearance. Catalog listings do not validate spool geometry or configure printing material presets. Amolen entries are limited to 1 kg spools for the initial profile. Sunlu entries are the 1 kg rolls from the US Sunlu store (store.sunlu.com), including sold-out colors; refill coils, 3 kg/5 kg large spools, 250 g minis and 0.8\u20130.9 kg rolls are excluded. Sunlu 1 kg spools have their own clip body (Sunlu 1kg). Jayo entries are the 1.1 kg rolls on Jayo's reusable plastic spool from the US Jayo store (store.jayo3d.com), including sold-out colors (Jayo ABS comes as 1 kg); cardboard-spool, transparent-spool, 5 kg, bundle and multi-roll listings are excluded. Jayo reusable spools have their own clip body (Jayo 1.1kg). Some long Bambu Lab, Cookiecad and Amolen names are shortened so they print in full on the clip; the manufacturer's original names are kept as label_aliases, so CSVs that use them still import. Polymaker and Panchroma entries are the 1 kg, 1.75 mm spools from the US Polymaker store (shop.polymaker.com), including sold-out colors; Panchroma lines are listed under the Panchroma name and all other Polymaker lines under Polymaker. Refills, 0.5/0.75/2/3/5 kg spools, 2.85 mm, bundles and multi-roll packs are excluded. Where a color exists in both old and new packaging or formula, only one entry is kept (the new one). Panchroma Matte PLA colors beyond the store feed's cutoff were taken from the product page and have no SKU. Inland entries are the 1 kg (1.0 kg, 2.2 lbs.) 1.75 mm filaments whose Micro Center product title says Cardboard Spool (microcenter.com), read from each product page on 2026-10-07; plastic-spool rolls, rolls whose title does not name the spool, 0.5 kg and larger rolls, multi-packs and resins are excluded. Availability was not recorded per store, so every entry is marked available. Protopasta entries are 1.75 mm spools from the Protopasta store (protopasta.com), read from its product feed on 2026-10-09, including sold-out colors, using the 1 kg spool; 50 g and 100 g coils, 500 g, 2 kg and larger spools, cases, 2.85 mm, subscriptions, digital items and non-filament products are excluded. Protopasta Cardboard entries use the cardboard-spool clip; Protopasta is moving gradually to plastic spools, so those entries stay in the catalog while stock lasts. Protopasta Plastic entries are the 64 1 kg spool products in the \"Now on plastic spools\" collection on proto-pasta.com (1 kg Spool filter, read from the collection pages on 2026-10-15); each repeats its Protopasta cardboard-spool entry (same SKU) where one exists, and Composite Copper, Steel and Iron PETG are new. Protopasta Plastic has its own clip body. Both print \"Protopasta\" as the manufacturer line on the clip (label_manufacturer); CSVs that say just Protopasta import as the cardboard entry (label_aliases). Creality entries are the single 1 kg spools on the US Creality store (store.creality.com) on 2026-10-09, including sold-out colors; spool-free refills, multi-packs and bundles are excluded. Creality 1 kg spools have their own clip body (Creality 1kg). Geeetech entries are the single 1 kg, 1.75 mm spools on the US Geeetech store (geeetech.com) on 2026-10-09, including sold-out colors; multi-packs and bundles are excluded. Geeetech 1 kg spools have their own clip body (Geeetech 1kg). Swatches for the new vendors are screen approximations from the color names. Insignia entries are the 1 kg, 1.75 mm spools Best Buy (bestbuy.com) sells under its Insignia brand, read from the color selectors on the product pages on 2026-11-22: PLA, PLA+, Matte PLA, Silk PLA, PLA Glitter, PLA Glow, PETG, ABS and TPU. Insignia comes on the same cardboard spool as Polymaker, but has its own clip body (Insignia 1kg) so either can change without the other. The Matte and Silk prefixes Best Buy puts on some color names are dropped because the type already says it (Matte Black is PLA Matte, Black). Colors that appear only in a color selector have no SKU and point to the product page that lists them. Hobby Lobby entries are the 1.75 mm, 330 m (2.2 lb) spools hobbylobby.com sells under the Hobby Lobby name, read from the product pages and their color selectors on 2026-11-23: PLA, PLA+, Matte PLA, Silk PLA, Luminous Green (PLA Glow), Burnt Titanium Sparkling (PLA Sparkle) and TPU; the refillable empty spool is excluded. Hobby Lobby spools have an outer flange ledge and their own clip body (Hobby Lobby 1kg). Multi-color silk names use hyphens (Black & Pink is Black-Pink); the store's own name is kept in source_color_name. Entries whose color appears only in a color selector point to the product page that lists it. MarsWork entries are the 1 kg spools (Filament with Spool) on the MarsWork store (marswork3d.com), read from its product feed on 2026-12-02, including sold-out colors: PLA Basic, PLA Matte and PLA Silk; refills, 250 g bundles and empty reusable spools are excluded. MarsWork spools take the same clip as Bambu Lab, but MarsWork has its own clip body (MarsWork 1kg) so either can change without the other. The store's -2 suffixes (Dark Blue-2) are dropped and dual and triple silks use hyphens (Dual Black Red is Black-Red); the store's own name is kept in source_color_name. MarsWork reuses Bambu Lab's color names, so most previews use Bambu Lab's swatch for the same color. Shimmerfil entries are its 1 kg spools as listed on SpoolFinder (spoolfinder.com/filaments-shimmerfil) on 2026-12-11; Shimmerfil sells only on Amazon, which publishes no product feed. Duplicate listings (several Amazon listings for one color) are one entry, and source_listings counts them. SpoolFinder does not name the colors of the dual, triple and rainbow silks, so each of those lines has one generic entry (Dual-Color, Tri-Color, Rainbow) besides the named ones. The PEBA Yellow spool the Shimmerfil clip was tested on is not on SpoolFinder and was added from the owner's spool; PEBA Black is named on SpoolFinder's PEBA page. All Shimmerfil lines share the Shimmerfil 1kg clip, which has outer legs that latch the flange ledge. Shop links go to the SpoolFinder listing, which links to Amazon. The catalog is refreshed every day from the manufacturers' stores (tools/refresh_catalog.py): new colors are added and nothing is ever removed, so saved batches keep working. Cookiecad, Creality, Inland, Insignia and Hobby Lobby have no usable feed and are read through the browser. Each entry has a shop_url: the exact spool on the manufacturer's store (or Best Buy, Hobby Lobby or Micro Center), or null if the store no longer lists it.",
   "products": [
     {
       "id": "bambu-petg-hf-blue",
@@ -63529,6 +63529,1388 @@
       "swatch_method": "Approximate color: Bambu Lab PLA Basic Beige swatch (MarsWork uses the same color names)",
       "available_at_refresh": true,
       "shop_url": "https://www.marswork3d.com/products/pla-basic?variant=52730128728245"
+    },
+    {
+      "id": "shimmerfil-petg-natural-transparent",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PETG",
+      "color_name": "Natural Transparent",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-petg-transparent-natural-1spool-1kg-5zEIJk4wuFXiwV9LzYeUo7",
+      "source_title": "SHIMMERFIL PETG Natural Transparent",
+      "source_date": "2026-12-11",
+      "source_color_name": "Natural Transparent",
+      "swatch": "#E8E4D8",
+      "preview_palette": [
+        "#E8E4D8"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); swatch is a screen approximation from the color name",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-petg-transparent-natural-1spool-1kg-5zEIJk4wuFXiwV9LzYeUo7",
+      "source_listings": 2
+    },
+    {
+      "id": "shimmerfil-pla-glitter-gold",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Glitter",
+      "color_name": "Gold",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-glitter-gold-1spool-1kg-KPtVtV4kW2zZ1dDcROHFj",
+      "source_title": "SHIMMERFIL PLA Glitter Gold",
+      "source_date": "2026-12-11",
+      "source_color_name": "Gold",
+      "swatch": "#C9A227",
+      "preview_palette": [
+        "#C9A227"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-glitter-gold-1spool-1kg-KPtVtV4kW2zZ1dDcROHFj"
+    },
+    {
+      "id": "shimmerfil-pla-glitter-blue",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Glitter",
+      "color_name": "Blue",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-glitter-blue-1spool-1kg-2OgUKwQx3UHd3Xo4CHszNG",
+      "source_title": "SHIMMERFIL PLA Glitter Blue",
+      "source_date": "2026-12-11",
+      "source_color_name": "Blue",
+      "swatch": "#1F5FBF",
+      "preview_palette": [
+        "#1F5FBF"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-glitter-blue-1spool-1kg-2OgUKwQx3UHd3Xo4CHszNG",
+      "source_listings": 2
+    },
+    {
+      "id": "shimmerfil-pla-gray",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA",
+      "color_name": "Gray",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-gray-1spool-1kg-2sNLUwoJEkfJxg3wFbdJlB",
+      "source_title": "SHIMMERFIL PLA Gray",
+      "source_date": "2026-12-11",
+      "source_color_name": "Gray",
+      "swatch": "#8A8D8F",
+      "preview_palette": [
+        "#8A8D8F"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-gray-1spool-1kg-2sNLUwoJEkfJxg3wFbdJlB"
+    },
+    {
+      "id": "shimmerfil-pla-black",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA",
+      "color_name": "Black",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-black-1spool-1kg-1AAsN9T3deqMWTNQAEHrbD",
+      "source_title": "SHIMMERFIL PLA Black",
+      "source_date": "2026-12-11",
+      "source_color_name": "Black",
+      "swatch": "#161616",
+      "preview_palette": [
+        "#161616"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-black-1spool-1kg-1AAsN9T3deqMWTNQAEHrbD"
+    },
+    {
+      "id": "shimmerfil-pla-glitter-purple",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Glitter",
+      "color_name": "Purple",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-glitter-purple-1spool-1kg-3E0hrpyrYb8TainsbDSHGC",
+      "source_title": "SHIMMERFIL PLA Glitter Purple",
+      "source_date": "2026-12-11",
+      "source_color_name": "Purple",
+      "swatch": "#6A3D9A",
+      "preview_palette": [
+        "#6A3D9A"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-glitter-purple-1spool-1kg-3E0hrpyrYb8TainsbDSHGC"
+    },
+    {
+      "id": "shimmerfil-pla-rainbow-silk-rainbow",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Rainbow Silk",
+      "color_name": "Rainbow",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-rainbow-silk-1spool-1kg-9yHAh16F6ZfwpcLL95Rst",
+      "source_title": "SHIMMERFIL PLA Rainbow Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Rainbow",
+      "swatch": "#E53935",
+      "preview_palette": [
+        "#E53935",
+        "#FDD835",
+        "#43A047",
+        "#1E88E5",
+        "#8E24AA"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); multi-color spool; preview colors are screen approximations (SpoolFinder does not name the colors)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-rainbow-silk-1spool-1kg-9yHAh16F6ZfwpcLL95Rst",
+      "source_listings": 6
+    },
+    {
+      "id": "shimmerfil-petg-white",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PETG",
+      "color_name": "White",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-petg-white-1spool-1kg-McKImchF46GwNXL1SHUT8",
+      "source_title": "SHIMMERFIL PETG White",
+      "source_date": "2026-12-11",
+      "source_color_name": "White",
+      "swatch": "#F4F4F0",
+      "preview_palette": [
+        "#F4F4F0"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-petg-white-1spool-1kg-McKImchF46GwNXL1SHUT8"
+    },
+    {
+      "id": "shimmerfil-pla-yellow",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA",
+      "color_name": "Yellow",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-yellow-1spool-1kg-ZOHSGbyJVyG24mhLLAaeJ",
+      "source_title": "SHIMMERFIL PLA Yellow",
+      "source_date": "2026-12-11",
+      "source_color_name": "Yellow",
+      "swatch": "#F2C811",
+      "preview_palette": [
+        "#F2C811"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-yellow-1spool-1kg-ZOHSGbyJVyG24mhLLAaeJ",
+      "source_listings": 2
+    },
+    {
+      "id": "shimmerfil-petg-blue",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PETG",
+      "color_name": "Blue",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-petg-blue-1spool-1kg-1WalouVrVc362urDpt1LNJ",
+      "source_title": "SHIMMERFIL PETG Blue",
+      "source_date": "2026-12-11",
+      "source_color_name": "Blue",
+      "swatch": "#1F5FBF",
+      "preview_palette": [
+        "#1F5FBF"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-petg-blue-1spool-1kg-1WalouVrVc362urDpt1LNJ"
+    },
+    {
+      "id": "shimmerfil-petg-purple-transparent",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PETG",
+      "color_name": "Purple Transparent",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-petg-transparent-purple-1spool-1kg-4X2m5r3x0gsScg21RZirnF",
+      "source_title": "SHIMMERFIL PETG Purple Transparent",
+      "source_date": "2026-12-11",
+      "source_color_name": "Purple Transparent",
+      "swatch": "#9B7BC9",
+      "preview_palette": [
+        "#9B7BC9"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); swatch is a screen approximation from the color name",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-petg-transparent-purple-1spool-1kg-4X2m5r3x0gsScg21RZirnF"
+    },
+    {
+      "id": "shimmerfil-petg-blue-transparent",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PETG",
+      "color_name": "Blue Transparent",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-petg-transparent-blue-1spool-1kg-4qik9J5lOTwyb9Bw0rpc7m",
+      "source_title": "SHIMMERFIL PETG Blue Transparent",
+      "source_date": "2026-12-11",
+      "source_color_name": "Blue Transparent",
+      "swatch": "#7FA8E0",
+      "preview_palette": [
+        "#7FA8E0"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); swatch is a screen approximation from the color name",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-petg-transparent-blue-1spool-1kg-4qik9J5lOTwyb9Bw0rpc7m"
+    },
+    {
+      "id": "shimmerfil-petg-red",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PETG",
+      "color_name": "Red",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-petg-red-1spool-1kg-4w8CSugVQQQQATKj9Eu4hI",
+      "source_title": "SHIMMERFIL PETG Red",
+      "source_date": "2026-12-11",
+      "source_color_name": "Red",
+      "swatch": "#C8102E",
+      "preview_palette": [
+        "#C8102E"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-petg-red-1spool-1kg-4w8CSugVQQQQATKj9Eu4hI"
+    },
+    {
+      "id": "shimmerfil-pla-white",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA",
+      "color_name": "White",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-white-1spool-1kg-1Zp7JOH1MMCdNUUHjiylgY",
+      "source_title": "SHIMMERFIL PLA White",
+      "source_date": "2026-12-11",
+      "source_color_name": "White",
+      "swatch": "#F4F4F0",
+      "preview_palette": [
+        "#F4F4F0"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-white-1spool-1kg-1Zp7JOH1MMCdNUUHjiylgY"
+    },
+    {
+      "id": "shimmerfil-hs-pla-green",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS PLA",
+      "color_name": "Green",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-green-1spool-1kg-7LxTyDEPrdRKZ62iUTF6fm",
+      "source_title": "SHIMMERFIL PLA High-Speed Green",
+      "source_date": "2026-12-11",
+      "source_color_name": "Green",
+      "swatch": "#2E9A4A",
+      "preview_palette": [
+        "#2E9A4A"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-green-1spool-1kg-7LxTyDEPrdRKZ62iUTF6fm",
+      "source_listings": 2
+    },
+    {
+      "id": "shimmerfil-hs-pla-silk-blue",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS PLA Silk",
+      "color_name": "Blue",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-blue-1spool-1kg-1bLMC3eY75BmXKH0YgaVYS",
+      "source_title": "SHIMMERFIL PLA High-Speed Silk Blue",
+      "source_date": "2026-12-11",
+      "source_color_name": "Blue",
+      "swatch": "#1F5FBF",
+      "preview_palette": [
+        "#1F5FBF"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-blue-1spool-1kg-1bLMC3eY75BmXKH0YgaVYS",
+      "source_listings": 2
+    },
+    {
+      "id": "shimmerfil-hs-pla-silk-pink",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS PLA Silk",
+      "color_name": "Pink",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-pink-1spool-1kg-6N4rhTnXSdGFHIZIc31Nr2",
+      "source_title": "SHIMMERFIL PLA High-Speed Silk Pink",
+      "source_date": "2026-12-11",
+      "source_color_name": "Pink",
+      "swatch": "#F08CB4",
+      "preview_palette": [
+        "#F08CB4"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-pink-1spool-1kg-6N4rhTnXSdGFHIZIc31Nr2",
+      "source_listings": 3
+    },
+    {
+      "id": "shimmerfil-hs-pla-pink",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS PLA",
+      "color_name": "Pink",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-pink-1spool-1kg-2k307Ze1wuP8wVT7P9r8VH",
+      "source_title": "SHIMMERFIL PLA High-Speed Pink",
+      "source_date": "2026-12-11",
+      "source_color_name": "Pink",
+      "swatch": "#F08CB4",
+      "preview_palette": [
+        "#F08CB4"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-pink-1spool-1kg-2k307Ze1wuP8wVT7P9r8VH"
+    },
+    {
+      "id": "shimmerfil-pla-silk-gold",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Silk",
+      "color_name": "Gold",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-silk-gold-1spool-1kg-396Uarn1RdNvjgpF0VtAk3",
+      "source_title": "SHIMMERFIL PLA Silk Gold",
+      "source_date": "2026-12-11",
+      "source_color_name": "Gold",
+      "swatch": "#C9A227",
+      "preview_palette": [
+        "#C9A227"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-silk-gold-1spool-1kg-396Uarn1RdNvjgpF0VtAk3",
+      "source_listings": 2
+    },
+    {
+      "id": "shimmerfil-hs-pla-silk-red",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS PLA Silk",
+      "color_name": "Red",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-red-1spool-1kg-6966ksnhNiMVphECX3roz7",
+      "source_title": "SHIMMERFIL PLA High-Speed Silk Red",
+      "source_date": "2026-12-11",
+      "source_color_name": "Red",
+      "swatch": "#C8102E",
+      "preview_palette": [
+        "#C8102E"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-red-1spool-1kg-6966ksnhNiMVphECX3roz7",
+      "source_listings": 2
+    },
+    {
+      "id": "shimmerfil-pla-triple-silk-tri-color",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Triple Silk",
+      "color_name": "Tri-Color",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-tricolor-silk-1spool-1kg-1gLloLT62CPJbcb2nOR7DS",
+      "source_title": "SHIMMERFIL PLA Triple Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Tri-Color",
+      "swatch": "#C62828",
+      "preview_palette": [
+        "#C62828",
+        "#1F5FBF",
+        "#2E9A4A"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); multi-color spool; preview colors are screen approximations (SpoolFinder does not name the colors)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-tricolor-silk-1spool-1kg-1gLloLT62CPJbcb2nOR7DS",
+      "source_listings": 4
+    },
+    {
+      "id": "shimmerfil-pla-rainbow-rainbow",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Rainbow",
+      "color_name": "Rainbow",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-rainbow-1spool-1kg-3YGar3YkHU3jHhfJugnFuW",
+      "source_title": "SHIMMERFIL PLA Rainbow",
+      "source_date": "2026-12-11",
+      "source_color_name": "Rainbow",
+      "swatch": "#E53935",
+      "preview_palette": [
+        "#E53935",
+        "#FDD835",
+        "#43A047",
+        "#1E88E5",
+        "#8E24AA"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); multi-color spool; preview colors are screen approximations (SpoolFinder does not name the colors)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-rainbow-1spool-1kg-3YGar3YkHU3jHhfJugnFuW",
+      "source_listings": 3
+    },
+    {
+      "id": "shimmerfil-hs-pla-silk-green",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS PLA Silk",
+      "color_name": "Green",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-green-1spool-1kg-3eUJnNe6hHmb2jnlNrOM7B",
+      "source_title": "SHIMMERFIL PLA High-Speed Silk Green",
+      "source_date": "2026-12-11",
+      "source_color_name": "Green",
+      "swatch": "#2E9A4A",
+      "preview_palette": [
+        "#2E9A4A"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-green-1spool-1kg-3eUJnNe6hHmb2jnlNrOM7B"
+    },
+    {
+      "id": "shimmerfil-hs-pla-silk-white",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS PLA Silk",
+      "color_name": "White",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-white-1spool-1kg-3mCBUohKyniSWYilvQVIru",
+      "source_title": "SHIMMERFIL PLA High-Speed Silk White",
+      "source_date": "2026-12-11",
+      "source_color_name": "White",
+      "swatch": "#F4F4F0",
+      "preview_palette": [
+        "#F4F4F0"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-white-1spool-1kg-3mCBUohKyniSWYilvQVIru"
+    },
+    {
+      "id": "shimmerfil-pla-matte-white",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Matte",
+      "color_name": "White",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-matte-white-1spool-1kg-4p8JaH9QkPkkifCTV3bsee",
+      "source_title": "SHIMMERFIL PLA Matte White",
+      "source_date": "2026-12-11",
+      "source_color_name": "White",
+      "swatch": "#F4F4F0",
+      "preview_palette": [
+        "#F4F4F0"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-matte-white-1spool-1kg-4p8JaH9QkPkkifCTV3bsee"
+    },
+    {
+      "id": "shimmerfil-pla-matte-red",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Matte",
+      "color_name": "Red",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-matte-red-1spool-1kg-5fPHyRz1gga0rzrrVVfZjt",
+      "source_title": "SHIMMERFIL PLA Matte Red",
+      "source_date": "2026-12-11",
+      "source_color_name": "Red",
+      "swatch": "#C8102E",
+      "preview_palette": [
+        "#C8102E"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-matte-red-1spool-1kg-5fPHyRz1gga0rzrrVVfZjt"
+    },
+    {
+      "id": "shimmerfil-pla-matte-gray",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Matte",
+      "color_name": "Gray",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-matte-gray-1spool-1kg-6KFgfyrOxc1fSflVCDdY11",
+      "source_title": "SHIMMERFIL PLA Matte Gray",
+      "source_date": "2026-12-11",
+      "source_color_name": "Gray",
+      "swatch": "#8A8D8F",
+      "preview_palette": [
+        "#8A8D8F"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-matte-gray-1spool-1kg-6KFgfyrOxc1fSflVCDdY11"
+    },
+    {
+      "id": "shimmerfil-pla-dual-silk-dual-color",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Dual Silk",
+      "color_name": "Dual-Color",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-dualcolor-silk-1spool-1kg-7WGvCRkzDP2Ywr3WPDv5uP",
+      "source_title": "SHIMMERFIL PLA Dual Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Dual-Color",
+      "swatch": "#C9A227",
+      "preview_palette": [
+        "#C9A227",
+        "#8E24AA"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); multi-color spool; preview colors are screen approximations (SpoolFinder does not name the colors)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-dualcolor-silk-1spool-1kg-7WGvCRkzDP2Ywr3WPDv5uP",
+      "source_listings": 5
+    },
+    {
+      "id": "shimmerfil-pla-silk-brown",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Silk",
+      "color_name": "Brown",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-silk-brown-1spool-1kg-jr0FgY8vBILHNo5FuoadZ",
+      "source_title": "SHIMMERFIL PLA Silk Brown",
+      "source_date": "2026-12-11",
+      "source_color_name": "Brown",
+      "swatch": "#6B4A32",
+      "preview_palette": [
+        "#6B4A32"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-silk-brown-1spool-1kg-jr0FgY8vBILHNo5FuoadZ"
+    },
+    {
+      "id": "shimmerfil-pla-textured-brown",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Textured",
+      "color_name": "Brown",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-textured-brown-1spool-1kg-5uynO35vh3dzx3QjGmXk5O",
+      "source_title": "SHIMMERFIL PLA Textured Brown",
+      "source_date": "2026-12-11",
+      "source_color_name": "Brown",
+      "swatch": "#6B4A32",
+      "preview_palette": [
+        "#6B4A32"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-textured-brown-1spool-1kg-5uynO35vh3dzx3QjGmXk5O"
+    },
+    {
+      "id": "shimmerfil-hs-pla-white",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS PLA",
+      "color_name": "White",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-white-1spool-1kg-gXXQWrusHS0wHqIThoOsp",
+      "source_title": "SHIMMERFIL PLA High-Speed White",
+      "source_date": "2026-12-11",
+      "source_color_name": "White",
+      "swatch": "#F4F4F0",
+      "preview_palette": [
+        "#F4F4F0"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-white-1spool-1kg-gXXQWrusHS0wHqIThoOsp"
+    },
+    {
+      "id": "shimmerfil-pla-silk-pink",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Silk",
+      "color_name": "Pink",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-silk-pink-1spool-1kg-1RfgzBoJfdSfFjiIoJEokS",
+      "source_title": "SHIMMERFIL PLA Silk Pink",
+      "source_date": "2026-12-11",
+      "source_color_name": "Pink",
+      "swatch": "#F08CB4",
+      "preview_palette": [
+        "#F08CB4"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-silk-pink-1spool-1kg-1RfgzBoJfdSfFjiIoJEokS"
+    },
+    {
+      "id": "shimmerfil-pla-silk-silver",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Silk",
+      "color_name": "Silver",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-silk-silver-1spool-1kg-5CpBRZJFs0v5qlNWwsoZuY",
+      "source_title": "SHIMMERFIL PLA Silver Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Silver",
+      "swatch": "#B8BCC0",
+      "preview_palette": [
+        "#B8BCC0"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-silk-silver-1spool-1kg-5CpBRZJFs0v5qlNWwsoZuY"
+    },
+    {
+      "id": "shimmerfil-hs-pla-orange",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS PLA",
+      "color_name": "Orange",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-orange-1spool-1kg-6wuRxBbV2RYDeiaLswfj9S",
+      "source_title": "SHIMMERFIL PLA High-Speed Orange",
+      "source_date": "2026-12-11",
+      "source_color_name": "Orange",
+      "swatch": "#F57C00",
+      "preview_palette": [
+        "#F57C00"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-orange-1spool-1kg-6wuRxBbV2RYDeiaLswfj9S"
+    },
+    {
+      "id": "shimmerfil-hs-pla-purple",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS PLA",
+      "color_name": "Purple",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-purple-1spool-1kg-1hIwpg8MP4GlW4rbWUuIfb",
+      "source_title": "SHIMMERFIL PLA High-Speed Purple",
+      "source_date": "2026-12-11",
+      "source_color_name": "Purple",
+      "swatch": "#6A3D9A",
+      "preview_palette": [
+        "#6A3D9A"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-purple-1spool-1kg-1hIwpg8MP4GlW4rbWUuIfb"
+    },
+    {
+      "id": "shimmerfil-pla-silk-orange",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Silk",
+      "color_name": "Orange",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-silk-orange-1spool-1kg-2cIFwmZ5MSobinqZXOxpYu",
+      "source_title": "SHIMMERFIL PLA Orange Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Orange",
+      "swatch": "#F57C00",
+      "preview_palette": [
+        "#F57C00"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-silk-orange-1spool-1kg-2cIFwmZ5MSobinqZXOxpYu"
+    },
+    {
+      "id": "shimmerfil-hs-pla-silk-purple",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS PLA Silk",
+      "color_name": "Purple",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-purple-1spool-1kg-6JDoywl3Ymu266rkLmdYw6",
+      "source_title": "SHIMMERFIL PLA High-Speed Purple Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Purple",
+      "swatch": "#6A3D9A",
+      "preview_palette": [
+        "#6A3D9A"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-purple-1spool-1kg-6JDoywl3Ymu266rkLmdYw6"
+    },
+    {
+      "id": "shimmerfil-pla-silk-red",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Silk",
+      "color_name": "Red",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-silk-red-1spool-1kg-1EnAQx4Y0C713l6BmCHS8u",
+      "source_title": "SHIMMERFIL PLA Red Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Red",
+      "swatch": "#C8102E",
+      "preview_palette": [
+        "#C8102E"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-silk-red-1spool-1kg-1EnAQx4Y0C713l6BmCHS8u"
+    },
+    {
+      "id": "shimmerfil-pla-triple-silk-blue",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Triple Silk",
+      "color_name": "Blue",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-tricolor-silk-blue-1spool-1kg-39aEFxjDVvcCqMHCJyFkkJ",
+      "source_title": "SHIMMERFIL PLA Blue Triple Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Blue",
+      "swatch": "#1F5FBF",
+      "preview_palette": [
+        "#1F5FBF",
+        "#26C6DA",
+        "#5E35B1"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); multi-color spool; preview colors are screen approximations (SpoolFinder does not name the colors)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-tricolor-silk-blue-1spool-1kg-39aEFxjDVvcCqMHCJyFkkJ"
+    },
+    {
+      "id": "shimmerfil-pla-silk-copper",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Silk",
+      "color_name": "Copper",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-silk-copper-1spool-1kg-4ZLHYybO5xzIrWm0hLdKzp",
+      "source_title": "SHIMMERFIL PLA Copper Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Copper",
+      "swatch": "#B87333",
+      "preview_palette": [
+        "#B87333"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); swatch is a screen approximation from the color name",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-silk-copper-1spool-1kg-4ZLHYybO5xzIrWm0hLdKzp"
+    },
+    {
+      "id": "shimmerfil-pla-silk-green",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Silk",
+      "color_name": "Green",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-silk-green-1spool-1kg-5KxJf8NWKAssgrzuSup2Ma",
+      "source_title": "SHIMMERFIL PLA Green Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Green",
+      "swatch": "#2E9A4A",
+      "preview_palette": [
+        "#2E9A4A"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-silk-green-1spool-1kg-5KxJf8NWKAssgrzuSup2Ma"
+    },
+    {
+      "id": "shimmerfil-hs-pla-silk-yellow",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS PLA Silk",
+      "color_name": "Yellow",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-yellow-1spool-1kg-5WWtkgtiLBhyIfqKMIWGQz",
+      "source_title": "SHIMMERFIL PLA High-Speed Yellow Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Yellow",
+      "swatch": "#F2C811",
+      "preview_palette": [
+        "#F2C811"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-hs-high-speed-silk-yellow-1spool-1kg-5WWtkgtiLBhyIfqKMIWGQz"
+    },
+    {
+      "id": "shimmerfil-pla-dual-silk-blue",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Dual Silk",
+      "color_name": "Blue",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-dualcolor-silk-blue-1spool-1kg-7TWAMXdvqegPqaGxR1c7l1",
+      "source_title": "SHIMMERFIL PLA Blue Dual Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Blue",
+      "swatch": "#1F5FBF",
+      "preview_palette": [
+        "#1F5FBF",
+        "#26C6DA"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); multi-color spool; preview colors are screen approximations (SpoolFinder does not name the colors)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-dualcolor-silk-blue-1spool-1kg-7TWAMXdvqegPqaGxR1c7l1"
+    },
+    {
+      "id": "shimmerfil-tpu-green",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU",
+      "color_name": "Green",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-green-1spool-1kg-8AOc4yexV1FWY9Nreh0Z9",
+      "source_title": "SHIMMERFIL TPU Green",
+      "source_date": "2026-12-11",
+      "source_color_name": "Green",
+      "swatch": "#2E9A4A",
+      "preview_palette": [
+        "#2E9A4A"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-green-1spool-1kg-8AOc4yexV1FWY9Nreh0Z9",
+      "source_listings": 2
+    },
+    {
+      "id": "shimmerfil-hs-tpu-red",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS TPU",
+      "color_name": "Red",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-hs-high-speed-red-1spool-1kg-1bjV8dWMUfpymgj8OIAJAp",
+      "source_title": "SHIMMERFIL TPU High-Speed Red",
+      "source_date": "2026-12-11",
+      "source_color_name": "Red",
+      "swatch": "#C8102E",
+      "preview_palette": [
+        "#C8102E"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-hs-high-speed-red-1spool-1kg-1bjV8dWMUfpymgj8OIAJAp",
+      "source_listings": 2
+    },
+    {
+      "id": "shimmerfil-hs-tpu-pink",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "HS TPU",
+      "color_name": "Pink",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-hs-high-speed-pink-1spool-1kg-5NFch1Jvl5zDEFEx3peAZh",
+      "source_title": "SHIMMERFIL TPU High-Speed Pink",
+      "source_date": "2026-12-11",
+      "source_color_name": "Pink",
+      "swatch": "#F08CB4",
+      "preview_palette": [
+        "#F08CB4"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-hs-high-speed-pink-1spool-1kg-5NFch1Jvl5zDEFEx3peAZh"
+    },
+    {
+      "id": "shimmerfil-pla-textured-yellow",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Textured",
+      "color_name": "Yellow",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-textured-yellow-1spool-1kg-5minxBbFt8ne5a89TCvmwo",
+      "source_title": "SHIMMERFIL PLA Yellow Textured",
+      "source_date": "2026-12-11",
+      "source_color_name": "Yellow",
+      "swatch": "#F2C811",
+      "preview_palette": [
+        "#F2C811"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-textured-yellow-1spool-1kg-5minxBbFt8ne5a89TCvmwo"
+    },
+    {
+      "id": "shimmerfil-pla-textured-white",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Textured",
+      "color_name": "White",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-textured-white-1spool-1kg-6Iy9LNBFdpacodag8CqAFm",
+      "source_title": "SHIMMERFIL PLA White Textured",
+      "source_date": "2026-12-11",
+      "source_color_name": "White",
+      "swatch": "#F4F4F0",
+      "preview_palette": [
+        "#F4F4F0"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-textured-white-1spool-1kg-6Iy9LNBFdpacodag8CqAFm"
+    },
+    {
+      "id": "shimmerfil-pla-rainbow-silk-blue-rainbow",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PLA Rainbow Silk",
+      "color_name": "Blue Rainbow",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-pla-rainbow-silk-blue-1spool-1kg-523Tvo8ElsS22Y6GimAmAU",
+      "source_title": "SHIMMERFIL PLA Blue Rainbow Silk",
+      "source_date": "2026-12-11",
+      "source_color_name": "Blue Rainbow",
+      "swatch": "#1E88E5",
+      "preview_palette": [
+        "#1E88E5",
+        "#26C6DA",
+        "#5E35B1"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); multi-color spool; preview colors are screen approximations (SpoolFinder does not name the colors)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-pla-rainbow-silk-blue-1spool-1kg-523Tvo8ElsS22Y6GimAmAU"
+    },
+    {
+      "id": "shimmerfil-tpu-natural-transparent",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU",
+      "color_name": "Natural Transparent",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-transparent-natural-1spool-1kg-m7ATKuGI7PGyX5ncozPOH",
+      "source_title": "SHIMMERFIL TPU Natural Transparent",
+      "source_date": "2026-12-11",
+      "source_color_name": "Natural Transparent",
+      "swatch": "#E8E4D8",
+      "preview_palette": [
+        "#E8E4D8"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); swatch is a screen approximation from the color name",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-transparent-natural-1spool-1kg-m7ATKuGI7PGyX5ncozPOH",
+      "source_listings": 2
+    },
+    {
+      "id": "shimmerfil-tpu-black",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU",
+      "color_name": "Black",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-black-1spool-1kg-3STAFvLQAFpFueXNg1QITL",
+      "source_title": "SHIMMERFIL TPU Black",
+      "source_date": "2026-12-11",
+      "source_color_name": "Black",
+      "swatch": "#161616",
+      "preview_palette": [
+        "#161616"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-black-1spool-1kg-3STAFvLQAFpFueXNg1QITL",
+      "source_listings": 2
+    },
+    {
+      "id": "shimmerfil-tpu-red",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU",
+      "color_name": "Red",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-red-1spool-1kg-4wnMUzHFO6h1nz6ezXQv51",
+      "source_title": "SHIMMERFIL TPU Red",
+      "source_date": "2026-12-11",
+      "source_color_name": "Red",
+      "swatch": "#C8102E",
+      "preview_palette": [
+        "#C8102E"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-red-1spool-1kg-4wnMUzHFO6h1nz6ezXQv51",
+      "source_listings": 2
+    },
+    {
+      "id": "shimmerfil-tpu-purple",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU",
+      "color_name": "Purple",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-purple-1spool-1kg-6PtaNiKsv2tXlKVhrLm1tE",
+      "source_title": "SHIMMERFIL TPU Purple",
+      "source_date": "2026-12-11",
+      "source_color_name": "Purple",
+      "swatch": "#6A3D9A",
+      "preview_palette": [
+        "#6A3D9A"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-purple-1spool-1kg-6PtaNiKsv2tXlKVhrLm1tE"
+    },
+    {
+      "id": "shimmerfil-tpu-white",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU",
+      "color_name": "White",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-white-1spool-1kg-7askv7OP43sCQVaKs5ejOK",
+      "source_title": "SHIMMERFIL TPU White",
+      "source_date": "2026-12-11",
+      "source_color_name": "White",
+      "swatch": "#F4F4F0",
+      "preview_palette": [
+        "#F4F4F0"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-white-1spool-1kg-7askv7OP43sCQVaKs5ejOK"
+    },
+    {
+      "id": "shimmerfil-tpu-blue",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU",
+      "color_name": "Blue",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-blue-1spool-1kg-4UdSBgp2U0x0TMFWlwEhU0",
+      "source_title": "SHIMMERFIL TPU Blue",
+      "source_date": "2026-12-11",
+      "source_color_name": "Blue",
+      "swatch": "#1F5FBF",
+      "preview_palette": [
+        "#1F5FBF"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-blue-1spool-1kg-4UdSBgp2U0x0TMFWlwEhU0"
+    },
+    {
+      "id": "shimmerfil-tpu-matte-yellow",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU Matte",
+      "color_name": "Yellow",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-matte-yellow-1spool-1kg-2HMxBDyHY3X02hV1Lmcs9k",
+      "source_title": "SHIMMERFIL TPU Yellow Matte",
+      "source_date": "2026-12-11",
+      "source_color_name": "Yellow",
+      "swatch": "#F2C811",
+      "preview_palette": [
+        "#F2C811"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-matte-yellow-1spool-1kg-2HMxBDyHY3X02hV1Lmcs9k"
+    },
+    {
+      "id": "shimmerfil-tpu-pink",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU",
+      "color_name": "Pink",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-pink-1spool-1kg-52GFwThCmZjC1nMEPZcQCZ",
+      "source_title": "SHIMMERFIL TPU Pink",
+      "source_date": "2026-12-11",
+      "source_color_name": "Pink",
+      "swatch": "#F08CB4",
+      "preview_palette": [
+        "#F08CB4"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-pink-1spool-1kg-52GFwThCmZjC1nMEPZcQCZ"
+    },
+    {
+      "id": "shimmerfil-tpu-matte-black",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU Matte",
+      "color_name": "Black",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-matte-black-1spool-1kg-61nU5o8EMFMFnrxZwuOh6v",
+      "source_title": "SHIMMERFIL TPU Black Matte",
+      "source_date": "2026-12-11",
+      "source_color_name": "Black",
+      "swatch": "#161616",
+      "preview_palette": [
+        "#161616"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-matte-black-1spool-1kg-61nU5o8EMFMFnrxZwuOh6v"
+    },
+    {
+      "id": "shimmerfil-tpu-matte-gray",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU Matte",
+      "color_name": "Gray",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-matte-gray-1spool-1kg-62l5PnMWQOSshVLxX2BaIy",
+      "source_title": "SHIMMERFIL TPU Gray Matte",
+      "source_date": "2026-12-11",
+      "source_color_name": "Gray",
+      "swatch": "#8A8D8F",
+      "preview_palette": [
+        "#8A8D8F"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-matte-gray-1spool-1kg-62l5PnMWQOSshVLxX2BaIy"
+    },
+    {
+      "id": "shimmerfil-peba-lightweight-black",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PEBA Lightweight",
+      "color_name": "Black",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-inny-lw-lightweight-aero-black-1spool-1kg-1YAGE8ny8qUpQDbH2E7HAh",
+      "source_title": "SHIMMERFIL PEBA 95A Lightweight (Aero) Black",
+      "source_date": "2026-12-11",
+      "source_color_name": "Black",
+      "swatch": "#161616",
+      "preview_palette": [
+        "#161616"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-inny-lw-lightweight-aero-black-1spool-1kg-1YAGE8ny8qUpQDbH2E7HAh"
+    },
+    {
+      "id": "shimmerfil-peba-lightweight-red",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PEBA Lightweight",
+      "color_name": "Red",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-inny-lw-lightweight-aero-red-1spool-1kg-4ULZxlIxDKwocdMhCPISUx",
+      "source_title": "SHIMMERFIL PEBA 95A Lightweight (Aero) Red",
+      "source_date": "2026-12-11",
+      "source_color_name": "Red",
+      "swatch": "#C8102E",
+      "preview_palette": [
+        "#C8102E"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-inny-lw-lightweight-aero-red-1spool-1kg-4ULZxlIxDKwocdMhCPISUx"
+    },
+    {
+      "id": "shimmerfil-peba-lightweight-white",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PEBA Lightweight",
+      "color_name": "White",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-inny-lw-lightweight-aero-white-1spool-1kg-74ukFPbxk5UZpcooBH3Qh4",
+      "source_title": "SHIMMERFIL PEBA 95A Lightweight (Aero) White",
+      "source_date": "2026-12-11",
+      "source_color_name": "White",
+      "swatch": "#F4F4F0",
+      "preview_palette": [
+        "#F4F4F0"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-inny-lw-lightweight-aero-white-1spool-1kg-74ukFPbxk5UZpcooBH3Qh4"
+    },
+    {
+      "id": "shimmerfil-peba-blue",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PEBA",
+      "color_name": "Blue",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-inny-blue-1spool-1kg-1QSFS4xo8khrlz6i9zAlTr",
+      "source_title": "SHIMMERFIL PEBA 95A Blue",
+      "source_date": "2026-12-11",
+      "source_color_name": "Blue",
+      "swatch": "#1F5FBF",
+      "preview_palette": [
+        "#1F5FBF"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-inny-blue-1spool-1kg-1QSFS4xo8khrlz6i9zAlTr"
+    },
+    {
+      "id": "shimmerfil-peba-green",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PEBA",
+      "color_name": "Green",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-inny-green-1spool-1kg-QRSPe7agkzbp3BfDjoBao",
+      "source_title": "SHIMMERFIL PEBA 95A Green",
+      "source_date": "2026-12-11",
+      "source_color_name": "Green",
+      "swatch": "#2E9A4A",
+      "preview_palette": [
+        "#2E9A4A"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-inny-green-1spool-1kg-QRSPe7agkzbp3BfDjoBao"
+    },
+    {
+      "id": "shimmerfil-peba-lightweight-orange",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PEBA Lightweight",
+      "color_name": "Orange",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-inny-lw-lightweight-aero-orange-1spool-1kg-6gRZzv8OJhmpBfvlRr6YT8",
+      "source_title": "SHIMMERFIL PEBA 95A Lightweight (Aero) Orange",
+      "source_date": "2026-12-11",
+      "source_color_name": "Orange",
+      "swatch": "#F57C00",
+      "preview_palette": [
+        "#F57C00"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-inny-lw-lightweight-aero-orange-1spool-1kg-6gRZzv8OJhmpBfvlRr6YT8"
+    },
+    {
+      "id": "shimmerfil-pa-cf-black",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PA-CF",
+      "color_name": "Black",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-nylon_pa-cf-carbon-fiber-black-1spool-1kg-6hJpwjJqwgLCHeGN8REopW",
+      "source_title": "SHIMMERFIL Nylon (PA) Carbon Fiber Black",
+      "source_date": "2026-12-11",
+      "source_color_name": "Black",
+      "swatch": "#161616",
+      "preview_palette": [
+        "#161616"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-nylon_pa-cf-carbon-fiber-black-1spool-1kg-6hJpwjJqwgLCHeGN8REopW"
+    },
+    {
+      "id": "shimmerfil-tpu-lightweight-white",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU Lightweight",
+      "color_name": "White",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-lw-lightweight-aero-white-1spool-1kg-4OPGRNzDk54kmx8qUXQEF5",
+      "source_title": "SHIMMERFIL TPU Lightweight (Aero) White",
+      "source_date": "2026-12-11",
+      "source_color_name": "White",
+      "swatch": "#F4F4F0",
+      "preview_palette": [
+        "#F4F4F0"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-lw-lightweight-aero-white-1spool-1kg-4OPGRNzDk54kmx8qUXQEF5"
+    },
+    {
+      "id": "shimmerfil-tpu-natural",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "TPU",
+      "color_name": "Natural",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-tpu-natural-1spool-1kg-46R0bw6JM9VmbmvhyJqXsW",
+      "source_title": "SHIMMERFIL TPU Natural",
+      "source_date": "2026-12-11",
+      "source_color_name": "Natural",
+      "swatch": "#EDE6D3",
+      "preview_palette": [
+        "#EDE6D3"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); swatch is a screen approximation from the color name",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-tpu-natural-1spool-1kg-46R0bw6JM9VmbmvhyJqXsW"
+    },
+    {
+      "id": "shimmerfil-pa-cf-matte-black",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PA-CF",
+      "color_name": "Matte Black",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-nylon_pa-cf-carbon-fiber-matte-black-1spool-1kg-6uY35uN4QcWyKb52Du4b2L",
+      "source_title": "SHIMMERFIL Nylon (PA) Carbon Fiber Matte Black",
+      "source_date": "2026-12-11",
+      "source_color_name": "Matte Black",
+      "swatch": "#1E1E1E",
+      "preview_palette": [
+        "#1E1E1E"
+      ],
+      "swatch_method": "Shimmerfil 1 kg spool listed on SpoolFinder (Shimmerfil sells on Amazon); swatch is a screen approximation from the color name",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-nylon_pa-cf-carbon-fiber-matte-black-1spool-1kg-6uY35uN4QcWyKb52Du4b2L"
+    },
+    {
+      "id": "shimmerfil-peba-yellow",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PEBA",
+      "color_name": "Yellow",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filaments-shimmerfil",
+      "source_title": "SHIMMERFIL PEBA 95A Yellow",
+      "source_date": "2026-12-11",
+      "source_color_name": "Yellow",
+      "swatch": "#F2C811",
+      "preview_palette": [
+        "#F2C811"
+      ],
+      "swatch_method": "Owner-verified: the Shimmerfil clip was fitted and tested on this spool; approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filaments-shimmerfil"
+    },
+    {
+      "id": "shimmerfil-peba-black",
+      "manufacturer": "Shimmerfil",
+      "filament_type": "PEBA",
+      "color_name": "Black",
+      "spool_profile": "Shimmerfil 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://spoolfinder.com/filament/shimmerfil-inny-blue-1spool-1kg-1QSFS4xo8khrlz6i9zAlTr",
+      "source_title": "SHIMMERFIL PEBA 95A Black",
+      "source_date": "2026-12-11",
+      "source_color_name": "Black",
+      "swatch": "#161616",
+      "preview_palette": [
+        "#161616"
+      ],
+      "swatch_method": "Named as a variant on SpoolFinder's Shimmerfil PEBA 95A page; approximate color from the color name (same name elsewhere in the catalog)",
+      "available_at_refresh": true,
+      "shop_url": "https://spoolfinder.com/filament/shimmerfil-inny-blue-1spool-1kg-1QSFS4xo8khrlz6i9zAlTr"
     }
   ]
 }
