@@ -9,7 +9,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Blue",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Blue (33600)",
       "source_color_code": "33600",
@@ -24,7 +24,7 @@
         "#002E96"
       ],
       "swatch_method": "Previously verified manufacturer hex",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=42735939420296"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=42735939420296"
     },
     {
       "id": "bambu-35009a518efa",
@@ -1846,7 +1846,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Black",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Black (33102)",
       "source_color_code": "33102",
@@ -1863,7 +1863,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Black \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=42735939682440"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=42735939682440"
     },
     {
       "id": "bambu-9a95d3776f0a",
@@ -1871,7 +1871,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Cream",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Cream (33401)",
       "source_color_code": "33401",
@@ -1887,7 +1887,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Cream \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=654207405072093191"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=654207405072093191"
     },
     {
       "id": "bambu-a09042e9cb7e",
@@ -1895,7 +1895,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Dark Gray",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Dark Gray (33103)",
       "source_color_code": "33103",
@@ -1911,7 +1911,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Dark Gray \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=654207405072093185"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=654207405072093185"
     },
     {
       "id": "bambu-bbdeefedff7a",
@@ -1919,7 +1919,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Forest Green",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Forest Green (33502)",
       "source_color_code": "33502",
@@ -1935,7 +1935,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Forest Green \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=654943233990885389"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=654943233990885389"
     },
     {
       "id": "bambu-a3cd5fdf9db2",
@@ -1943,7 +1943,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Gray",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Gray (33101)",
       "source_color_code": "33101",
@@ -1959,7 +1959,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Gray \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=42735939747976"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=42735939747976"
     },
     {
       "id": "bambu-b1df7afbb90f",
@@ -1967,7 +1967,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Green",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Green (33500)",
       "source_color_code": "33500",
@@ -1983,7 +1983,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Green \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=654207405072093203"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=654207405072093203"
     },
     {
       "id": "bambu-c88f32b433ab",
@@ -1991,7 +1991,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Lake Blue",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Lake Blue (33601)",
       "source_color_code": "33601",
@@ -2007,7 +2007,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Lake Blue \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=654943233990885395"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=654943233990885395"
     },
     {
       "id": "bambu-b6c5beee71a7",
@@ -2015,7 +2015,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Lime Green",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Lime Green (33501)",
       "source_color_code": "33501",
@@ -2031,7 +2031,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Lime Green \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=654943233990885383"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=654943233990885383"
     },
     {
       "id": "bambu-6156c21ab6d2",
@@ -2039,7 +2039,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Orange",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Orange (33300)",
       "source_color_code": "33300",
@@ -2055,7 +2055,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Orange \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=654207405072093197"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=654207405072093197"
     },
     {
       "id": "bambu-65ba7a21e012",
@@ -2063,7 +2063,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Peanut Brown",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Peanut Brown (33801)",
       "source_color_code": "33801",
@@ -2079,7 +2079,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Peanut Brown \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=659540022699311104"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=659540022699311104"
     },
     {
       "id": "bambu-58d45f2e9a51",
@@ -2087,7 +2087,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Red",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Red (33200)",
       "source_color_code": "33200",
@@ -2103,7 +2103,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Red \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=42735939551368"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=42735939551368"
     },
     {
       "id": "bambu-37bfec40b789",
@@ -2111,7 +2111,7 @@
       "filament_type": "PETG-HF",
       "color_name": "White",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "White (33100)",
       "source_color_code": "33100",
@@ -2127,7 +2127,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "White \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=42735939813512"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=42735939813512"
     },
     {
       "id": "bambu-33313de9d263",
@@ -2135,7 +2135,7 @@
       "filament_type": "PETG-HF",
       "color_name": "Yellow",
       "spool_profile": "Bambu Original",
-      "source": "https://us.store.bambulab.com/products/petg-hf",
+      "source": "https://us.store.bambulab.com/products/petg-hf-2",
       "source_date": "2026-09-13",
       "source_color_name": "Yellow (33400)",
       "source_color_code": "33400",
@@ -2151,7 +2151,7 @@
       ],
       "swatch_method": "Approximate colors sampled from manufacturer swatch image",
       "swatch_description": "Yellow \u2014 approximate manufacturer swatch",
-      "shop_url": "https://us.store.bambulab.com/products/petg-hf?id=654943233990885377"
+      "shop_url": "https://us.store.bambulab.com/products/petg-hf-2?id=654943233990885377"
     },
     {
       "id": "bambu-40fd7a90bf7f",
