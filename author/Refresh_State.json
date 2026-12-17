@@ -92,6 +92,7 @@
    "tpu-transparent-1-75mm-1kg-2-2lb": 10
   },
   "Bambu Lab": {
+   "petg-hf": "redirects to petg-basic; PETG HF moved to petg-hf-2",
    "petg-matte": "added",
    "pla-palette": "added",
    "pla-palette-cmykw": "not a single filament line",

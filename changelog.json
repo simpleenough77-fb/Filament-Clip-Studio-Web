@@ -1,6 +1,7 @@
 {
   "note": "Newest first. Add an entry at the top for every change visitors would notice. kind: New, Improved, Fixed or Removed. Dates are UTC (YYYY-MM-DD).",
   "entries": [
+    {"date": "2026-12-17", "kind": "Fixed", "title": "Bambu Lab PETG HF shop links", "details": ["The \"View this spool\" link for all 14 Bambu Lab PETG HF colors opened the PETG Basic page after Bambu moved PETG HF to a new store address. Each link now opens the right PETG HF spool."]},
     {"date": "2026-12-17", "kind": "Improved", "title": "New colors added", "details": ["Insignia Matte PLA: Army Green, Brick Red, Coral Pink, Lavender Blue, Muted Red, Muted White, Powder Blue, Teal and Walnut Brown.", "Insignia PLA Glitter: Galaxy Green and Metallic Bronze."]},
     {"date": "2026-12-07", "kind": "New", "title": "Advanced: print a clip for another brand's spool", "details": ["Many refills fit and can go on another brand's spool. Turn on Advanced in the studio to choose the spool geometry for each label, separately from the filament manufacturer, for example a Jayo label on a clip that fits the Bambu Lab spool you loaded the Jayo refill onto.", "The Manufacturer field is now called Filament manufacturer. CSV files can carry an optional spool_geometry column."]},
     {"date": "2026-12-05", "kind": "Improved", "title": "New colors added", "details": ["Bambu Lab PETG Basic: Hot Pink, Purple, Sunflower Yellow and Bright Green."]},
