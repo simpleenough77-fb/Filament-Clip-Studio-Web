@@ -1,6 +1,6 @@
 {
-  "version": "3.18",
-  "updated": "2026-12-05",
+  "version": "3.19",
+  "updated": "2026-12-17",
   "note": "416 verified manufacturer/type/color combinations from the US Bambu Lab store product variants and Cookiecad shop/color matrix, plus the vendor lists below. Includes sold-out listings. Bundles, packaging and spool/refill duplicates excluded. Preview swatches approximate appearance. Catalog listings do not validate spool geometry or configure printing material presets. Amolen entries are limited to 1 kg spools for the initial profile. Sunlu entries are the 1 kg rolls from the US Sunlu store (store.sunlu.com), including sold-out colors; refill coils, 3 kg/5 kg large spools, 250 g minis and 0.8\u20130.9 kg rolls are excluded. Sunlu 1 kg spools have their own clip body (Sunlu 1kg). Jayo entries are the 1.1 kg rolls on Jayo's reusable plastic spool from the US Jayo store (store.jayo3d.com), including sold-out colors (Jayo ABS comes as 1 kg); cardboard-spool, transparent-spool, 5 kg, bundle and multi-roll listings are excluded. Jayo reusable spools have their own clip body (Jayo 1.1kg). Some long Bambu Lab, Cookiecad and Amolen names are shortened so they print in full on the clip; the manufacturer's original names are kept as label_aliases, so CSVs that use them still import. Polymaker and Panchroma entries are the 1 kg, 1.75 mm spools from the US Polymaker store (shop.polymaker.com), including sold-out colors; Panchroma lines are listed under the Panchroma name and all other Polymaker lines under Polymaker. Refills, 0.5/0.75/2/3/5 kg spools, 2.85 mm, bundles and multi-roll packs are excluded. Where a color exists in both old and new packaging or formula, only one entry is kept (the new one). Panchroma Matte PLA colors beyond the store feed's cutoff were taken from the product page and have no SKU. Inland entries are the 1 kg (1.0 kg, 2.2 lbs.) 1.75 mm filaments whose Micro Center product title says Cardboard Spool (microcenter.com), read from each product page on 2026-10-07; plastic-spool rolls, rolls whose title does not name the spool, 0.5 kg and larger rolls, multi-packs and resins are excluded. Availability was not recorded per store, so every entry is marked available. Protopasta entries are 1.75 mm spools from the Protopasta store (protopasta.com), read from its product feed on 2026-10-09, including sold-out colors, using the 1 kg spool; 50 g and 100 g coils, 500 g, 2 kg and larger spools, cases, 2.85 mm, subscriptions, digital items and non-filament products are excluded. Protopasta Cardboard entries use the cardboard-spool clip; Protopasta is moving gradually to plastic spools, so those entries stay in the catalog while stock lasts. Protopasta Plastic entries are the 64 1 kg spool products in the \"Now on plastic spools\" collection on proto-pasta.com (1 kg Spool filter, read from the collection pages on 2026-10-15); each repeats its Protopasta cardboard-spool entry (same SKU) where one exists, and Composite Copper, Steel and Iron PETG are new. Protopasta Plastic has its own clip body. Both print \"Protopasta\" as the manufacturer line on the clip (label_manufacturer); CSVs that say just Protopasta import as the cardboard entry (label_aliases). Creality entries are the single 1 kg spools on the US Creality store (store.creality.com) on 2026-10-09, including sold-out colors; spool-free refills, multi-packs and bundles are excluded. Creality 1 kg spools have their own clip body (Creality 1kg). Geeetech entries are the single 1 kg, 1.75 mm spools on the US Geeetech store (geeetech.com) on 2026-10-09, including sold-out colors; multi-packs and bundles are excluded. Geeetech 1 kg spools have their own clip body (Geeetech 1kg). Swatches for the new vendors are screen approximations from the color names. Insignia entries are the 1 kg, 1.75 mm spools Best Buy (bestbuy.com) sells under its Insignia brand, read from the color selectors on the product pages on 2026-11-22: PLA, PLA+, Matte PLA, Silk PLA, PLA Glitter, PLA Glow, PETG, ABS and TPU. Insignia comes on the same cardboard spool as Polymaker, but has its own clip body (Insignia 1kg) so either can change without the other. The Matte and Silk prefixes Best Buy puts on some color names are dropped because the type already says it (Matte Black is PLA Matte, Black). Colors that appear only in a color selector have no SKU and point to the product page that lists them. Hobby Lobby entries are the 1.75 mm, 330 m (2.2 lb) spools hobbylobby.com sells under the Hobby Lobby name, read from the product pages and their color selectors on 2026-11-23: PLA, PLA+, Matte PLA, Silk PLA, Luminous Green (PLA Glow), Burnt Titanium Sparkling (PLA Sparkle) and TPU; the refillable empty spool is excluded. Hobby Lobby spools have an outer flange ledge and their own clip body (Hobby Lobby 1kg). Multi-color silk names use hyphens (Black & Pink is Black-Pink); the store's own name is kept in source_color_name. Entries whose color appears only in a color selector point to the product page that lists it. MarsWork entries are the 1 kg spools (Filament with Spool) on the MarsWork store (marswork3d.com), read from its product feed on 2026-12-02, including sold-out colors: PLA Basic, PLA Matte and PLA Silk; refills, 250 g bundles and empty reusable spools are excluded. MarsWork spools take the same clip as Bambu Lab, but MarsWork has its own clip body (MarsWork 1kg) so either can change without the other. The store's -2 suffixes (Dark Blue-2) are dropped and dual and triple silks use hyphens (Dual Black Red is Black-Red); the store's own name is kept in source_color_name. MarsWork reuses Bambu Lab's color names, so most previews use Bambu Lab's swatch for the same color. The catalog is refreshed every day from the manufacturers' stores (tools/refresh_catalog.py): new colors are added and nothing is ever removed, so saved batches keep working. Cookiecad, Creality, Inland, Insignia and Hobby Lobby have no usable feed and are read through the browser. Each entry has a shop_url: the exact spool on the manufacturer's store (or Best Buy, Hobby Lobby or Micro Center), or null if the store no longer lists it.",
   "products": [
     {
@@ -60964,6 +60964,186 @@
       "shop_url": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-white/J2FPJK9VCJ"
     },
     {
+      "id": "insignia-pla-matte-army-green",
+      "manufacturer": "Insignia",
+      "filament_type": "PLA Matte",
+      "color_name": "Army Green",
+      "spool_profile": "Insignia 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-army-green/J2FPJK6X6G",
+      "shop_url": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-army-green/J2FPJK6X6G",
+      "source_date": "2026-12-17",
+      "source_color_name": "Army Green",
+      "source_sku": "6686959",
+      "source_title": "Insignia\u2122 - Matte PLA 1.75mm Filament - Army Green",
+      "swatch": "#5F6244",
+      "preview_palette": [
+        "#5F6244"
+      ],
+      "swatch_method": "Approximate color read from the store page",
+      "available_at_refresh": true
+    },
+    {
+      "id": "insignia-pla-matte-brick-red",
+      "manufacturer": "Insignia",
+      "filament_type": "PLA Matte",
+      "color_name": "Brick Red",
+      "spool_profile": "Insignia 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-brick-red/J2FPJK6XYL",
+      "shop_url": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-brick-red/J2FPJK6XYL",
+      "source_date": "2026-12-17",
+      "source_color_name": "Brick Red",
+      "source_sku": "6686958",
+      "source_title": "Insignia\u2122 - Matte PLA 1.75mm Filament - Brick Red",
+      "swatch": "#BF312E",
+      "preview_palette": [
+        "#BF312E"
+      ],
+      "swatch_method": "Approximate color read from the store page",
+      "available_at_refresh": true
+    },
+    {
+      "id": "insignia-pla-matte-coral-pink",
+      "manufacturer": "Insignia",
+      "filament_type": "PLA Matte",
+      "color_name": "Coral Pink",
+      "spool_profile": "Insignia 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-coral-pink/J2FPJK6XYQ",
+      "shop_url": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-coral-pink/J2FPJK6XYQ",
+      "source_date": "2026-12-17",
+      "source_color_name": "Coral Pink",
+      "source_sku": "6686973",
+      "source_title": "Insignia\u2122 - Matte PLA 1.75mm Filament - Coral Pink",
+      "swatch": "#EE474B",
+      "preview_palette": [
+        "#EE474B"
+      ],
+      "swatch_method": "Approximate color read from the store page",
+      "available_at_refresh": true
+    },
+    {
+      "id": "insignia-pla-matte-lavender-blue",
+      "manufacturer": "Insignia",
+      "filament_type": "PLA Matte",
+      "color_name": "Lavender Blue",
+      "spool_profile": "Insignia 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-lavender-blue/J2FPJK6X64",
+      "shop_url": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-lavender-blue/J2FPJK6X64",
+      "source_date": "2026-12-17",
+      "source_color_name": "Lavender Blue",
+      "source_sku": "6686964",
+      "source_title": "Insignia\u2122 - Matte PLA 1.75mm Filament - Lavender Blue",
+      "swatch": "#ADB4E6",
+      "preview_palette": [
+        "#ADB4E6"
+      ],
+      "swatch_method": "Approximate color read from the store page",
+      "available_at_refresh": true
+    },
+    {
+      "id": "insignia-pla-matte-muted-red",
+      "manufacturer": "Insignia",
+      "filament_type": "PLA Matte",
+      "color_name": "Muted Red",
+      "spool_profile": "Insignia 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-muted-red/J2FPJK6X9Q",
+      "shop_url": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-muted-red/J2FPJK6X9Q",
+      "source_date": "2026-12-17",
+      "source_color_name": "Muted Red",
+      "source_sku": "6686953",
+      "source_title": "Insignia\u2122 - Matte PLA 1.75mm Filament - Muted Red",
+      "swatch": "#D84B2E",
+      "preview_palette": [
+        "#D84B2E"
+      ],
+      "swatch_method": "Approximate color read from the store page",
+      "available_at_refresh": true
+    },
+    {
+      "id": "insignia-pla-matte-muted-white",
+      "manufacturer": "Insignia",
+      "filament_type": "PLA Matte",
+      "color_name": "Muted White",
+      "spool_profile": "Insignia 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-muted-white/J2FPJK6XSK",
+      "shop_url": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-muted-white/J2FPJK6XSK",
+      "source_date": "2026-12-17",
+      "source_color_name": "Muted White",
+      "source_sku": "6686962",
+      "source_title": "Insignia\u2122 - Matte PLA 1.75mm Filament - Muted White",
+      "swatch": "#BBADA4",
+      "preview_palette": [
+        "#BBADA4"
+      ],
+      "swatch_method": "Approximate color read from the store page",
+      "available_at_refresh": true
+    },
+    {
+      "id": "insignia-pla-matte-powder-blue",
+      "manufacturer": "Insignia",
+      "filament_type": "PLA Matte",
+      "color_name": "Powder Blue",
+      "spool_profile": "Insignia 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-powder-blue/J2FPJK6XR6",
+      "shop_url": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-powder-blue/J2FPJK6XR6",
+      "source_date": "2026-12-17",
+      "source_color_name": "Powder Blue",
+      "source_sku": "6686968",
+      "source_title": "Insignia\u2122 - Matte PLA 1.75mm Filament - Powder Blue",
+      "swatch": "#1AC5FC",
+      "preview_palette": [
+        "#1AC5FC"
+      ],
+      "swatch_method": "Approximate color read from the store page",
+      "available_at_refresh": true
+    },
+    {
+      "id": "insignia-pla-matte-teal",
+      "manufacturer": "Insignia",
+      "filament_type": "PLA Matte",
+      "color_name": "Teal",
+      "spool_profile": "Insignia 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-teal/J2FPJK6XRZ",
+      "shop_url": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-teal/J2FPJK6XRZ",
+      "source_date": "2026-12-17",
+      "source_color_name": "Teal",
+      "source_sku": "6686961",
+      "source_title": "Insignia\u2122 - Matte PLA 1.75mm Filament - Teal",
+      "swatch": "#61BCC3",
+      "preview_palette": [
+        "#61BCC3"
+      ],
+      "swatch_method": "Approximate color read from the store page",
+      "available_at_refresh": true
+    },
+    {
+      "id": "insignia-pla-matte-walnut-brown",
+      "manufacturer": "Insignia",
+      "filament_type": "PLA Matte",
+      "color_name": "Walnut Brown",
+      "spool_profile": "Insignia 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-walnut-brown/J2FPJK6XSC",
+      "shop_url": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-walnut-brown/J2FPJK6XSC",
+      "source_date": "2026-12-17",
+      "source_color_name": "Walnut Brown",
+      "source_sku": "6686966",
+      "source_title": "Insignia\u2122 - Matte PLA 1.75mm Filament - Walnut Brown",
+      "swatch": "#AB7449",
+      "preview_palette": [
+        "#AB7449"
+      ],
+      "swatch_method": "Approximate color read from the store page",
+      "available_at_refresh": true
+    },
+    {
       "id": "insignia-pla-silk-gold",
       "manufacturer": "Insignia",
       "filament_type": "PLA Silk",
@@ -61127,6 +61307,46 @@
       "swatch_method": "Best Buy 1 kg cardboard-spool listing; swatch is a screen approximation from the color name",
       "available_at_refresh": true,
       "shop_url": "https://www.bestbuy.com/product/insignia-pla-glitter-1-75mm-filament-violet-frost/J2FPJK9V92"
+    },
+    {
+      "id": "insignia-pla-glitter-galaxy-green",
+      "manufacturer": "Insignia",
+      "filament_type": "PLA Glitter",
+      "color_name": "Galaxy Green",
+      "spool_profile": "Insignia 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://www.bestbuy.com/product/insignia-pla-glitter-1-75mm-filament-galaxy-green/J2FPJK6XQQ",
+      "shop_url": "https://www.bestbuy.com/product/insignia-pla-glitter-1-75mm-filament-galaxy-green/J2FPJK6XQQ",
+      "source_date": "2026-12-17",
+      "source_color_name": "Galaxy Green",
+      "source_sku": "6686969",
+      "source_title": "Insignia\u2122 - PLA Glitter 1.75mm Filament - Galaxy Green",
+      "swatch": "#13484D",
+      "preview_palette": [
+        "#13484D"
+      ],
+      "swatch_method": "Approximate color read from the store page",
+      "available_at_refresh": true
+    },
+    {
+      "id": "insignia-pla-glitter-metallic-bronze",
+      "manufacturer": "Insignia",
+      "filament_type": "PLA Glitter",
+      "color_name": "Metallic Bronze",
+      "spool_profile": "Insignia 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://www.bestbuy.com/product/insignia-pla-glitter-1-75mm-filament-metallic-bronze/J2FPJK6XP4",
+      "shop_url": "https://www.bestbuy.com/product/insignia-pla-glitter-1-75mm-filament-metallic-bronze/J2FPJK6XP4",
+      "source_date": "2026-12-17",
+      "source_color_name": "Metallic Bronze",
+      "source_sku": "6686970",
+      "source_title": "Insignia\u2122 - PLA Glitter 1.75mm Filament - Metallic Bronze",
+      "swatch": "#926043",
+      "preview_palette": [
+        "#926043"
+      ],
+      "swatch_method": "Approximate color read from the store page",
+      "available_at_refresh": true
     },
     {
       "id": "insignia-pla-glow-rainbow",
