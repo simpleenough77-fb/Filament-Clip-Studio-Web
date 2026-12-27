@@ -175,15 +175,17 @@ def test_browser_data_adds_new_color_with_the_page_as_the_link():
 
 
 def test_browser_data_updates_a_renamed_page_link():
-    data, _ = browser_world([{'url': 'https://www.microcenter.com/product/1-renamed', 'filament_type': 'PLA', 'color': 'Black'}])
+    data, rep = browser_world([{'url': 'https://www.microcenter.com/product/1-renamed', 'filament_type': 'PLA', 'color': 'Black'}], complete=True)
     black = next(p for p in data['products'] if p['manufacturer'] == 'Inland')
     assert black['shop_url'] == 'https://www.microcenter.com/product/1-renamed' and black['source'].endswith('/product/1')
+    assert not any('were not on the pages read' in r for r in rep.review), rep.review   # found at its new address, so not missing
 
 
 def test_browser_data_never_removes_and_reports_missing_when_complete():
-    data, rep = browser_world([{'url': 'https://www.microcenter.com/product/9', 'filament_type': 'PLA', 'color': 'Black'}], complete=True)
+    # a different color: Black at a new address would count as a renamed page, not as missing
+    data, rep = browser_world([{'url': 'https://www.microcenter.com/product/9', 'filament_type': 'PLA', 'color': 'Red'}], complete=True)
     assert any(p['id'] == 'inland-1' for p in data['products'])
-    assert any('were not on the pages read' in r for r in rep.review)
+    assert any('were not on the pages read' in r and 'PLA Black' in r for r in rep.review), rep.review
 
 
 def test_every_entry_gets_an_https_shop_link():
@@ -199,6 +201,8 @@ def test_delisted_product_gets_no_link_instead_of_a_dead_one():
     black = next(p for p in data['products'] if p['manufacturer'] == 'Sunlu')
     assert black['shop_url'].endswith('/easy-abs?variant=1001')
 
+
+if __name__ == '__main__':
     failures = 0
     for name, fn in list(globals().items()):
         if name.startswith('test_') and callable(fn):
