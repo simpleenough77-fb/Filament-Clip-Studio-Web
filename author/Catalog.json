@@ -1,6 +1,6 @@
 {
-  "version": "3.19",
-  "updated": "2026-12-17",
+  "version": "3.20",
+  "updated": "2026-12-27",
   "note": "416 verified manufacturer/type/color combinations from the US Bambu Lab store product variants and Cookiecad shop/color matrix, plus the vendor lists below. Includes sold-out listings. Bundles, packaging and spool/refill duplicates excluded. Preview swatches approximate appearance. Catalog listings do not validate spool geometry or configure printing material presets. Amolen entries are limited to 1 kg spools for the initial profile. Sunlu entries are the 1 kg rolls from the US Sunlu store (store.sunlu.com), including sold-out colors; refill coils, 3 kg/5 kg large spools, 250 g minis and 0.8\u20130.9 kg rolls are excluded. Sunlu 1 kg spools have their own clip body (Sunlu 1kg). Jayo entries are the 1.1 kg rolls on Jayo's reusable plastic spool from the US Jayo store (store.jayo3d.com), including sold-out colors (Jayo ABS comes as 1 kg); cardboard-spool, transparent-spool, 5 kg, bundle and multi-roll listings are excluded. Jayo reusable spools have their own clip body (Jayo 1.1kg). Some long Bambu Lab, Cookiecad and Amolen names are shortened so they print in full on the clip; the manufacturer's original names are kept as label_aliases, so CSVs that use them still import. Polymaker and Panchroma entries are the 1 kg, 1.75 mm spools from the US Polymaker store (shop.polymaker.com), including sold-out colors; Panchroma lines are listed under the Panchroma name and all other Polymaker lines under Polymaker. Refills, 0.5/0.75/2/3/5 kg spools, 2.85 mm, bundles and multi-roll packs are excluded. Where a color exists in both old and new packaging or formula, only one entry is kept (the new one). Panchroma Matte PLA colors beyond the store feed's cutoff were taken from the product page and have no SKU. Inland entries are the 1 kg (1.0 kg, 2.2 lbs.) 1.75 mm filaments whose Micro Center product title says Cardboard Spool (microcenter.com), read from each product page on 2026-10-07; plastic-spool rolls, rolls whose title does not name the spool, 0.5 kg and larger rolls, multi-packs and resins are excluded. Availability was not recorded per store, so every entry is marked available. Protopasta entries are 1.75 mm spools from the Protopasta store (protopasta.com), read from its product feed on 2026-10-09, including sold-out colors, using the 1 kg spool; 50 g and 100 g coils, 500 g, 2 kg and larger spools, cases, 2.85 mm, subscriptions, digital items and non-filament products are excluded. Protopasta Cardboard entries use the cardboard-spool clip; Protopasta is moving gradually to plastic spools, so those entries stay in the catalog while stock lasts. Protopasta Plastic entries are the 64 1 kg spool products in the \"Now on plastic spools\" collection on proto-pasta.com (1 kg Spool filter, read from the collection pages on 2026-10-15); each repeats its Protopasta cardboard-spool entry (same SKU) where one exists, and Composite Copper, Steel and Iron PETG are new. Protopasta Plastic has its own clip body. Both print \"Protopasta\" as the manufacturer line on the clip (label_manufacturer); CSVs that say just Protopasta import as the cardboard entry (label_aliases). Creality entries are the single 1 kg spools on the US Creality store (store.creality.com) on 2026-10-09, including sold-out colors; spool-free refills, multi-packs and bundles are excluded. Creality 1 kg spools have their own clip body (Creality 1kg). Geeetech entries are the single 1 kg, 1.75 mm spools on the US Geeetech store (geeetech.com) on 2026-10-09, including sold-out colors; multi-packs and bundles are excluded. Geeetech 1 kg spools have their own clip body (Geeetech 1kg). Swatches for the new vendors are screen approximations from the color names. Insignia entries are the 1 kg, 1.75 mm spools Best Buy (bestbuy.com) sells under its Insignia brand, read from the color selectors on the product pages on 2026-11-22: PLA, PLA+, Matte PLA, Silk PLA, PLA Glitter, PLA Glow, PETG, ABS and TPU. Insignia comes on the same cardboard spool as Polymaker, but has its own clip body (Insignia 1kg) so either can change without the other. The Matte and Silk prefixes Best Buy puts on some color names are dropped because the type already says it (Matte Black is PLA Matte, Black). Colors that appear only in a color selector have no SKU and point to the product page that lists them. Hobby Lobby entries are the 1.75 mm, 330 m (2.2 lb) spools hobbylobby.com sells under the Hobby Lobby name, read from the product pages and their color selectors on 2026-11-23: PLA, PLA+, Matte PLA, Silk PLA, Luminous Green (PLA Glow), Burnt Titanium Sparkling (PLA Sparkle) and TPU; the refillable empty spool is excluded. Hobby Lobby spools have an outer flange ledge and their own clip body (Hobby Lobby 1kg). Multi-color silk names use hyphens (Black & Pink is Black-Pink); the store's own name is kept in source_color_name. Entries whose color appears only in a color selector point to the product page that lists it. MarsWork entries are the 1 kg spools (Filament with Spool) on the MarsWork store (marswork3d.com), read from its product feed on 2026-12-02, including sold-out colors: PLA Basic, PLA Matte and PLA Silk; refills, 250 g bundles and empty reusable spools are excluded. MarsWork spools take the same clip as Bambu Lab, but MarsWork has its own clip body (MarsWork 1kg) so either can change without the other. The store's -2 suffixes (Dark Blue-2) are dropped and dual and triple silks use hyphens (Dual Black Red is Black-Red); the store's own name is kept in source_color_name. MarsWork reuses Bambu Lab's color names, so most previews use Bambu Lab's swatch for the same color. The catalog is refreshed every day from the manufacturers' stores (tools/refresh_catalog.py): new colors are added and nothing is ever removed, so saved batches keep working. Cookiecad, Creality, Inland, Insignia and Hobby Lobby have no usable feed and are read through the browser. Each entry has a shop_url: the exact spool on the manufacturer's store (or Best Buy, Hobby Lobby or Micro Center), or null if the store no longer lists it.",
   "products": [
     {
@@ -13192,7 +13192,7 @@
       ],
       "swatch_method": "Official Amolen 1 kg variant; swatch is a screen preview approximation",
       "available_at_refresh": true,
-      "shop_url": "https://www.amolen.com/products/pla-silk-basic-glow-in-the-dark-1-75mm-1kg-2-2lb"
+      "shop_url": "https://www.amolen.com/products/pla-silk-basic-glow-in-the-dark-1-75mm-1kg-2-2lb?variant=46379668307991"
     },
     {
       "id": "amolen-pla-silk-glow-yellow",
@@ -54314,7 +54314,7 @@
       ],
       "swatch_method": "Geeetech store variant; swatch is a screen approximation from the color name",
       "available_at_refresh": true,
-      "shop_url": "https://www.geeetech.com/products/pla-3d-printer-filament-1-75mm-1kg-roll?variant=49943423287544"
+      "shop_url": "https://www.geeetech.com/products/pla-3d-printer-filament-1-75mm-1kg-roll"
     },
     {
       "id": "geeetech-us700-001-1863",
@@ -55028,7 +55028,7 @@
       ],
       "swatch_method": "Geeetech store variant; swatch is a screen approximation from the color name",
       "available_at_refresh": true,
-      "shop_url": "https://www.geeetech.com/products/pla-silk-3d-printer-filament-1-75mm-1kg-roll?variant=49943953211640"
+      "shop_url": "https://www.geeetech.com/products/pla-silk-3d-printer-filament-1-75mm-1kg-roll"
     },
     {
       "id": "geeetech-us700-001-1235",
@@ -56072,7 +56072,7 @@
       ],
       "swatch_method": "Geeetech store variant; swatch is a screen approximation from the color name",
       "available_at_refresh": true,
-      "shop_url": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-roll?variant=49948736389368"
+      "shop_url": "https://www.geeetech.com/products/petg-3d-printer-filament-1-75mm-1kg-roll"
     },
     {
       "id": "geeetech-us700-001-1742",
@@ -57248,7 +57248,7 @@
       ],
       "swatch_method": "Geeetech store variant; swatch is a screen approximation from the color name",
       "available_at_refresh": true,
-      "shop_url": "https://www.geeetech.com/products/tpu-3d-printer-filament-1-75mm-1kg-roll?variant=49948629795064"
+      "shop_url": "https://www.geeetech.com/products/tpu-3d-printer-filament-1-75mm-1kg-roll"
     },
     {
       "id": "geeetech-us700-001-1854",
@@ -61144,6 +61144,26 @@
       "available_at_refresh": true
     },
     {
+      "id": "insignia-pla-matte-mustard-yellow",
+      "manufacturer": "Insignia",
+      "filament_type": "PLA Matte",
+      "color_name": "Mustard Yellow",
+      "spool_profile": "Insignia 1kg",
+      "spool_weight_g": 1000,
+      "source": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-mustard-yellow/J2FPJK6X6R",
+      "shop_url": "https://www.bestbuy.com/product/insignia-matte-pla-1-75mm-filament-mustard-yellow/J2FPJK6X6R",
+      "source_date": "2026-12-27",
+      "source_color_name": "Mustard Yellow",
+      "source_sku": "6686967",
+      "source_title": "Insignia\u2122 - Matte PLA 1.75mm Filament - Mustard Yellow",
+      "swatch": "#F3C432",
+      "preview_palette": [
+        "#F3C432"
+      ],
+      "swatch_method": "Approximate color read from the store page",
+      "available_at_refresh": true
+    },
+    {
       "id": "insignia-pla-silk-gold",
       "manufacturer": "Insignia",
       "filament_type": "PLA Silk",
@@ -61278,7 +61298,7 @@
       ],
       "swatch_method": "Best Buy 1 kg cardboard-spool listing; swatch is a screen approximation from the color name",
       "available_at_refresh": true,
-      "shop_url": "https://www.bestbuy.com/product/insignia-pla-glitter-1-75mm-filament-night-sapphire/J2FPJK9VS3"
+      "shop_url": "https://www.bestbuy.com/product/insignia-pla-glitter-1-75mm-filament-midnight-sapphire/J2FPJK9VS3"
     },
     {
       "id": "insignia-pla-glitter-violet-frost",
